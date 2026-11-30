@@ -1,1 +1,3033 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas Memory Tree | ต้นคริสต์มาสแห่งความทรงจำ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #16463b 0%, #091e1a 55%, #040e0d 100%);
+      min-height: 100dvh;
+      color: #f8fafc;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .font-festive {
+      font-family: 'Mali', cursive;
+    }
+
+    /* แสงเหนือ (Aurora Borealis) พลิ้วไหวบนท้องฟ้า */
+    .aurora-layer {
+      position: fixed;
+      top: -15%;
+      left: -15%;
+      right: -15%;
+      height: 55vh;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 25% 40%, rgba(16, 185, 129, 0.22), transparent 58%),
+        radial-gradient(ellipse at 75% 30%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.10), transparent 60%);
+      filter: blur(28px);
+      animation: auroraShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translateX(-4%) scaleY(1); opacity: 0.7; }
+      50% { transform: translateX(3%) scaleY(1.12); opacity: 1; }
+      100% { transform: translateX(-2%) scaleY(0.96); opacity: 0.8; }
+    }
+
+    /* ซานต้านั่งเลื่อนกวางเรนเดียร์บินผ่านท้องฟ้า */
+    .santa-sleigh-track {
+      position: fixed;
+      top: 10%;
+      left: 0;
+      width: 240px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: santaFlyAcross 22s linear infinite;
+    }
+
+    @media (min-width: 640px) {
+      .santa-sleigh-track {
+        top: 8%;
+        width: 350px;
+      }
+    }
+
+    .santa-sleigh-bob {
+      animation: sleighBob 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes santaFlyAcross {
+      0% {
+        transform: translateX(-380px) translateY(20px) rotate(-3deg);
+        opacity: 0;
+      }
+      5% {
+        opacity: 0.94;
+      }
+      50% {
+        transform: translateX(48vw) translateY(-14px) rotate(1deg);
+        opacity: 0.96;
+      }
+      93% {
+        opacity: 0.94;
+      }
+      100% {
+        transform: translateX(calc(100vw + 380px)) translateY(10px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sleighBob {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* ดาวตก */
+    .shooting-star {
+      position: fixed;
+      top: 14%;
+      right: -10%;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(254, 240, 138, 0.95), transparent);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: rotate(-22deg);
+      animation: shootStar 9s linear infinite;
+    }
+
+    @keyframes shootStar {
+      0%, 78% { opacity: 0; transform: translate(0, 0) rotate(-22deg); }
+      81% { opacity: 1; }
+      92% { opacity: 0; transform: translate(-85vw, 34vh) rotate(-22deg); }
+      100% { opacity: 0; }
+    }
+
+    /* หิมะตก */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      background: white;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0); }
+      50% { transform: translateY(52dvh) translateX(18px); }
+      100% { transform: translateY(105dvh) translateX(-10px); }
+    }
+
+    /* อนิเมชั่นต้นไม้โอนเอนตามลมเบาๆ */
+    .tree-breeze {
+      transform-origin: 200px 440px;
+      animation: treeSway 6.5s ease-in-out infinite alternate;
+    }
+    @keyframes treeSway {
+      0% { transform: rotate(-0.8deg); }
+      100% { transform: rotate(0.9deg); }
+    }
+
+    /* แสงไฟกระพริบบนต้นไม้ 3 จังหวะ */
+    .twinkle-1 {
+      animation: twinkleAnim 1.8s ease-in-out infinite alternate;
+    }
+    .twinkle-2 {
+      animation: twinkleAnim 2.2s ease-in-out 0.7s infinite alternate;
+    }
+    .twinkle-3 {
+      animation: twinkleAnim 2.5s ease-in-out 1.4s infinite alternate;
+    }
+    @keyframes twinkleAnim {
+      0% { opacity: 0.3; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.15); filter: drop-shadow(0 0 8px currentColor); }
+    }
+
+    /* ของตกแต่งแกว่งเบาๆ */
+    .ornament-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0.1s;
+      z-index: 10;
+    }
+    .ornament-btn:hover, .ornament-btn:active {
+      transform: translate(-50%, -50%) scale(1.2);
+      z-index: 30;
+    }
+    .ornament-sway {
+      animation: sway 3.4s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    @keyframes sway {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* กล่องของขวัญใต้ต้นไม้ขยับเบาๆ */
+    .gift-bob {
+      animation: giftFloat 3s ease-in-out infinite alternate;
+    }
+    @keyframes giftFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-2.5px); }
+    }
+
+    /* หน้าต่างป๊อปอัปเด้งนุ่มนวล */
+    .modal-pop {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .glass-card {
+      background: rgba(13, 36, 32, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    /* อนิเมชันปุ่มเพลง */
+    .music-playing {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+      50% { box-shadow: 0 0 0 9px rgba(251, 191, 36, 0); }
+    }
+
+    .safe-bottom {
+      bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- ฉากหลังแสงเหนือ + ซานต้านั่งเลื่อนเรนเดียร์ + ดาวตก + หิมะตก -->
+  <div id="aurora-bg" class="aurora-layer"></div>
+
+  <!-- ซานต้านั่งรถเลื่อนกวางเรนเดียร์บินผ่านท้องฟ้า -->
+  <div class="santa-sleigh-track" aria-hidden="true">
+    <svg viewBox="0 0 360 110" class="w-full h-auto santa-sleigh-bob drop-shadow-[0_6px_14px_rgba(253,224,71,0.28)] overflow-visible">
+      <defs>
+        <linearGradient id="magicDustGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0" />
+          <stop offset="100%" stop-color="#fef08a" stop-opacity="0.85" />
+        </linearGradient>
+        <radialGradient id="rudolphNoseGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="1" />
+          <stop offset="55%" stop-color="#f87171" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- ละอองดาววิบวับท้ายรถเลื่อน -->
+      <path d="M5 76 Q42 66 78 74" fill="none" stroke="url(#magicDustGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5" />
+      <path d="M18 85 Q52 78 82 82" fill="none" stroke="url(#magicDustGrad)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 6" />
+      <circle cx="24" cy="70" r="2" fill="#fef08a" class="twinkle-1" />
+      <circle cx="42" cy="82" r="2.4" fill="#fde047" class="twinkle-2" />
+      <circle cx="58" cy="68" r="1.8" fill="#ffffff" class="twinkle-3" />
+      <circle cx="68" cy="84" r="2.2" fill="#fef08a" class="twinkle-1" />
+
+      <!-- บังเหียนสีทองเชื่อมซานต้ากับกวางเรนเดียร์ -->
+      <path d="M144 54 Q195 66 244 53" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.85" />
+      <path d="M144 54 Q230 70 308 51" fill="none" stroke="#fde047" stroke-width="1.3" opacity="0.75" />
+
+      <!-- กวางเรนเดียร์ตัวที่ 2 (ด้านหลัง) -->
+      <g transform="translate(205, 22)">
+        <path d="M16 42 L6 52 M22 43 L15 55 M38 41 L47 51 M43 39 L54 46" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="29" cy="34" rx="16" ry="8.5" fill="#b45309" />
+        <path d="M13 31 L8 27" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" />
+        <path d="M40 31 L47 18 L57 20 L55 26 L44 35 Z" fill="#b45309" />
+        <ellipse cx="52" cy="21" rx="7" ry="5" fill="#b45309" />
+        <path d="M48 16 L45 6 M46 11 L41 9 M47 9 L50 6" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" fill="none" />
+        <path d="M40 28 L46 32" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="58" cy="20" r="1.8" fill="#1e293b" />
+      </g>
+
+      <!-- กวางเรนเดียร์ตัวนำหน้า (รูดอล์ฟจมูกแดง) -->
+      <g transform="translate(272, 18)">
+        <path d="M16 42 L5 51 M22 43 L14 55 M38 41 L48 50 M43 39 L55 45" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" />
+        <ellipse cx="29" cy="34" rx="16.5" ry="8.8" fill="#92400e" />
+        <path d="M13 31 L8 27" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" />
+        <path d="M40 31 L47 18 L58 20 L55 26 L44 35 Z" fill="#92400e" />
+        <ellipse cx="52" cy="21" rx="7.2" ry="5.2" fill="#92400e" />
+        <path d="M48 16 L45 5 M46 11 L41 9 M47 9 L51 5" stroke="#fde68a" stroke-width="2" stroke-linecap="round" fill="none" />
+        <path d="M40 28 L46 32" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
+        <circle cx="46" cy="33" r="2.2" fill="#facc15" />
+        <circle cx="60" cy="20" r="7.5" fill="url(#rudolphNoseGlow)" class="twinkle-1" />
+        <circle cx="59.5" cy="20" r="2.6" fill="#ef4444" />
+      </g>
+
+      <!-- รถเลื่อนและซานต้าคลอส -->
+      <g transform="translate(68, 20)">
+        <circle cx="26" cy="36" r="13" fill="#15803d" stroke="#14532d" stroke-width="1.5" />
+        <rect x="20" y="21" width="9" height="9" rx="1.5" fill="#facc15" transform="rotate(-12 20 21)" />
+        <rect x="30" y="23" width="8" height="8" rx="1.5" fill="#38bdf8" transform="rotate(10 30 23)" />
+
+        <ellipse cx="54" cy="38" rx="12" ry="13" fill="#dc2626" />
+        <path d="M58 34 L72 26" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" />
+        <circle cx="73" cy="25" r="3.2" fill="#ffffff" />
+        <circle cx="54" cy="22" r="7.5" fill="#ffe4e6" />
+        <path d="M47 23 Q54 35 62 23 Q58 27 54 26 Q50 27 47 23 Z" fill="#ffffff" />
+        <path d="M46 19 Q52 6 63 14 Q58 17 61 20 Z" fill="#dc2626" />
+        <rect x="45" y="17" width="17" height="4" rx="2" fill="#ffffff" />
+        <circle cx="64" cy="14" r="2.8" fill="#ffffff" />
+
+        <path d="M10 38 C14 38 18 46 28 46 L56 46 C64 46 68 36 76 36 C80 36 82 42 78 48 C73 56 64 60 52 60 L22 60 C12 60 8 50 10 38 Z"
+          fill="#b91c1c" stroke="#facc15" stroke-width="2" stroke-linejoin="round" />
+        <path d="M6 67 L74 67 C82 67 87 62 86 56 C85 53 82 53 81 55"
+          fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round" />
+        <line x1="24" y1="60" x2="22" y2="67" stroke="#fde047" stroke-width="2.2" />
+        <line x1="56" y1="60" x2="58" y2="67" stroke="#fde047" stroke-width="2.2" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="shooting-star"></div>
+  <div id="snow-container"></div>
+
+  <!-- ตัวเล่นเพลง YouTube (ซ่อนไว้แบบคงการแสดงผลเพื่อให้เล่นได้ทุกเบราว์เซอร์) -->
+  <div style="position:fixed; bottom:0; left:0; width:2px; height:2px; opacity:0.001; pointer-events:none; overflow:hidden; z-index:-1;">
+    <div id="yt-bgm-player"></div>
+  </div>
+
+  <!-- ปุ่มควบคุมเพลงลอยมุมขวาล่าง -->
+  <button
+    id="btn-music-toggle"
+    type="button"
+    onclick="toggleMusic()"
+    class="fixed safe-bottom right-3 sm:right-5 z-40 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#11332c]/92 hover:bg-[#19473e] border border-amber-300/45 text-amber-200 text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition active:scale-95"
+    title="เปิด-ปิดเพลงคริสต์มาส"
+  >
+    <span id="music-icon" class="text-base">🎶</span>
+    <span id="music-label">กำลังเริ่มเพลง...</span>
+  </button>
+
+  <!-- ================= หน้า 1: ปรับแต่งตัวละครและสร้างชื่อ ================= -->
+  <section id="page-onboarding" class="relative z-20 min-h-[100dvh] flex items-center justify-center p-3 sm:p-5 py-6">
+    <div class="glass-card w-full max-w-xl rounded-3xl p-4 sm:p-7">
+      <!-- แถบปุ่มแอดมินเล็กๆ มุมขวาบนของหน้าแรก -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/25 border border-red-400/30 text-amber-200 text-[11px] sm:text-xs">
+          <span>✨</span> Christmas Memory Tree <span>🎄</span>
+        </div>
+        <button
+          type="button"
+          onclick="openAdminModal()"
+          class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-emerald-200/75 hover:text-amber-200 transition"
+        >
+          ⚙️ Admin
+        </button>
+      </div>
+
+      <div class="text-center mb-4">
+        <h1 class="font-festive text-2xl sm:text-3xl font-bold text-amber-300">
+          ออกแบบตัวละครของคุณ
+        </h1>
+        <p class="text-emerald-100/75 text-xs sm:text-sm mt-1">
+          แต่งสีผิว ทรงผม สีหน้า แว่นตา และหมวกก่อนเข้าสู่ต้นคริสต์มาส
+        </p>
+      </div>
+
+      <!-- พรีวิวตัวละครแบบเรียลไทม์ -->
+      <div class="flex flex-col items-center mb-4">
+        <div class="relative flex flex-col items-center ornament-sway">
+          <div class="w-4 h-3 bg-gradient-to-b from-amber-200 to-amber-500 rounded-t-md border border-amber-100/60 -mb-1 z-10 shadow"></div>
+          <div id="avatar-live-preview" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-amber-300/90 shadow-[0_12px_30px_rgba(0,0,0,0.5)] overflow-hidden bg-red-600 transition-all duration-200"></div>
+        </div>
+        <button
+          type="button"
+          onclick="randomizeCharacter()"
+          class="mt-2.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/30 text-xs text-amber-200 transition active:scale-95"
+        >
+          🎲 สุ่มตัวละคร
+        </button>
+      </div>
+
+      <!-- แท็บเลือกหมวดหมู่การปรับแต่ง -->
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-black/35 border border-emerald-400/20 mb-3">
+        <button type="button" onclick="switchCustomTab('face')" id="tab-btn-face" class="py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition">
+          😊 ผิว/หน้า
+        </button>
+        <button type="button" onclick="switchCustomTab('hair')" id="tab-btn-hair" class="py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition">
+          💇 ทรงผม
+        </button>
+        <button type="button" onclick="switchCustomTab('acc')" id="tab-btn-acc" class="py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition">
+          👓 แว่น/หมวก
+        </button>
+        <button type="button" onclick="switchCustomTab('bg')" id="tab-btn-bg" class="py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition">
+          🎄 ลูกบอล
+        </button>
+      </div>
+
+      <!-- แผงควบคุมการปรับแต่ง -->
+      <div class="bg-black/25 rounded-2xl p-3.5 sm:p-4 border border-emerald-400/20 mb-4 min-h-[205px]">
+        <!-- แท็บ 1: ผิว & สีหน้า -->
+        <div id="tab-panel-face" class="space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">สีหัว / สีผิว</span>
+              <span id="label-skin" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-skin" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">สีหน้า / อารมณ์</span>
+              <span id="label-face" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-face" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- แท็บ 2: ทรงผม & สีผม -->
+        <div id="tab-panel-hair" class="hidden space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">ทรงผม</span>
+              <span id="label-hair" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-hair" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">สีผม</span>
+              <span id="label-hair-color" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-hair-color" class="grid grid-cols-6 gap-1.5 sm:gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- แท็บ 3: แว่นตา & หมวก -->
+        <div id="tab-panel-acc" class="hidden space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">แว่นตา</span>
+              <span id="label-glasses" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-glasses" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-amber-200">หมวก / ของตกแต่งหัว</span>
+              <span id="label-hat" class="text-[11px] text-emerald-200/80"></span>
+            </div>
+            <div id="options-hat" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- แท็บ 4: สีลูกบอล -->
+        <div id="tab-panel-bg" class="hidden space-y-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-medium text-amber-200">สีพื้นหลังลูกบอลตกแต่ง</span>
+            <span id="label-bg" class="text-[11px] text-emerald-200/80"></span>
+          </div>
+          <div id="options-bg" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- ช่องกรอกชื่อ -->
+      <div class="text-left mb-4">
+        <label for="input-username" class="block text-xs sm:text-sm text-amber-200 mb-1.5 font-medium">
+          ชื่อที่จะแสดงบนต้นคริสต์มาส
+        </label>
+        <input
+          id="input-username"
+          type="text"
+          maxlength="24"
+          placeholder="เช่น พิม, ซานต้าน้อย, ต้นกล้า..."
+          onkeydown="if(event.key==='Enter') enterTreePage()"
+          class="w-full px-4 py-3 rounded-xl bg-black/35 border border-emerald-400/30 text-white placeholder-emerald-200/40 text-sm sm:text-base focus:outline-none focus:border-amber-400 transition"
+        />
+      </div>
+
+      <button
+        onclick="enterTreePage()"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold shadow-lg shadow-red-900/40 transition active:scale-[0.98]"
+      >
+        เข้าสู่ต้นคริสต์มาส 🎄
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= หน้า 2: ต้นไม้คริสต์มาส ================= -->
+  <section id="page-tree" class="hidden relative z-20 min-h-[100dvh] pb-24">
+    <!-- Header Bar รองรับทุกขนาดหน้าจอ -->
+    <header class="sticky top-0 z-30 bg-[#081b18]/88 backdrop-blur-md border-b border-emerald-500/20">
+      <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div id="header-avatar" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-amber-300/80 shadow-md shrink-0"></div>
+          <div class="min-w-0">
+            <p class="text-[10px] sm:text-[11px] text-emerald-300/80 leading-none">ยินดีต้อนรับ</p>
+            <p id="header-username" class="font-semibold text-amber-200 truncate text-xs sm:text-base max-w-[105px] sm:max-w-[200px]"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            onclick="changeProfile()"
+            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/10 transition"
+            title="เปลี่ยนตัวละครหรือชื่อ"
+          >
+            แต่งตัว
+          </button>
+          <button
+            onclick="openCreateModal()"
+            class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-semibold bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 hover:brightness-105 shadow-md transition active:scale-95"
+          >
+            + แขวนความทรงจำ
+          </button>
+          <button
+            onclick="openAdminModal()"
+            class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs bg-white/5 hover:bg-white/15 text-emerald-200/80 border border-white/10 transition"
+            title="จัดการระบบ (Admin)"
+          >
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-5 sm:pt-6">
+      <!-- หัวข้อ + ค้นหา -->
+      <div class="text-center mb-4">
+        <h2 class="font-festive text-2xl sm:text-3xl font-bold text-amber-300">
+          ต้นคริสต์มาสแห่งความทรงจำ
+        </h2>
+        <p class="text-xs sm:text-sm text-emerald-200/80 mt-1">
+          แตะที่ตัวละครบนต้นไม้เพื่ออ่านคำอวยพรสาธารณะ 💌 หรือกรอกรหัส 6 หลักสำหรับความทรงจำส่วนตัว 🔐
+        </p>
+
+        <!-- ค้นหา + กรองของฉัน + รีเฟรช -->
+        <div class="mt-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 max-w-lg mx-auto">
+          <div class="relative w-full">
+            <input
+              id="search-input"
+              type="text"
+              oninput="handleSearch()"
+              placeholder="ค้นหาชื่อความทรงจำบนต้นไม้..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-black/30 border border-emerald-400/25 text-sm text-white placeholder-emerald-200/45 focus:outline-none focus:border-amber-400"
+            />
+            <span class="absolute left-3 top-2 text-emerald-300/60 text-sm">🔍</span>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <button
+              onclick="searchMyMemories()"
+              class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-xs text-amber-200 transition"
+            >
+              ⭐ ของฉัน
+            </button>
+            <button
+              onclick="loadMemories(false)"
+              class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-emerald-800/50 hover:bg-emerald-700/60 border border-emerald-400/25 text-xs text-emerald-100 transition"
+            >
+              🔄 รีเฟรช
+            </button>
+          </div>
+        </div>
+
+        <!-- ปุ่มสลับเปลี่ยนธีมสีต้นคริสต์มาส -->
+        <div class="mt-3.5 flex flex-col items-center">
+          <div id="tree-theme-bar" class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-black/30 border border-emerald-400/20 backdrop-blur-md"></div>
+        </div>
+      </div>
+
+      <!-- ผลการค้นหา -->
+      <div id="search-results-box" class="hidden max-w-lg mx-auto mb-5 glass-card rounded-2xl p-4 modal-pop">
+        <div class="flex items-center justify-between mb-2.5">
+          <p class="text-xs text-amber-300 font-medium">ผลการค้นหา (คลิกเพื่อเปิดดู):</p>
+          <button onclick="clearSearch()" class="text-[11px] text-emerald-300 hover:text-white underline">ล้างการค้นหา</button>
+        </div>
+        <div id="search-results-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+      </div>
+
+      <!-- พื้นที่ต้นคริสต์มาส -->
+      <div class="relative w-full max-w-[440px] mx-auto aspect-[4/5] select-none">
+        <svg viewBox="0 0 400 500" class="w-full h-full drop-shadow-[0_22px_38px_rgba(0,0,0,0.68)] overflow-visible">
+          <defs>
+            <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop id="treeGrad1-top" offset="0%" stop-color="#228b5e" />
+              <stop id="treeGrad1-bot" offset="100%" stop-color="#0f4c36" />
+            </linearGradient>
+            <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop id="treeGrad2-top" offset="0%" stop-color="#1b744e" />
+              <stop id="treeGrad2-bot" offset="100%" stop-color="#0c3f2c" />
+            </linearGradient>
+            <linearGradient id="treeGrad3" x1="0" y1="0" x2="0" y2="1">
+              <stop id="treeGrad3-top" offset="0%" stop-color="#166242" />
+              <stop id="treeGrad3-bot" offset="100%" stop-color="#0a3324" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4e2c18" />
+              <stop offset="50%" stop-color="#784627" />
+              <stop offset="100%" stop-color="#3f2212" />
+            </linearGradient>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.78" />
+              <stop offset="60%" stop-color="#facc15" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#facc15" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- กองหิมะรองฐานต้นไม้ -->
+          <ellipse cx="200" cy="474" rx="145" ry="20" fill="rgba(226, 242, 255, 0.14)" />
+          <ellipse cx="200" cy="472" rx="115" ry="15" fill="rgba(0, 0, 0, 0.45)" />
+
+          <!-- ลำต้น -->
+          <rect x="174" y="405" width="52" height="68" rx="6" fill="url(#trunkGrad)" />
+
+          <!-- ส่วนใบไม้และไฟประดับที่โอนเอนตามลมเบาๆ -->
+          <g class="tree-breeze">
+            <path d="M200 225 L368 418 Q200 442 32 418 Z" fill="url(#treeGrad3)" />
+            <path d="M200 140 L330 318 Q200 340 70 318 Z" fill="url(#treeGrad2)" />
+            <path d="M200 66 L290 218 Q200 236 110 218 Z" fill="url(#treeGrad1)" />
+
+            <!-- หิมะเกาะปลายกิ่งเบาๆ -->
+            <path class="tree-frost-line" d="M110 218 Q155 227 200 225 Q245 227 290 218" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" />
+            <path class="tree-frost-line" d="M70 318 Q135 329 200 327 Q265 329 330 318" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" />
+            <path class="tree-frost-line" d="M32 418 Q116 430 200 428 Q284 430 368 418" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" />
+
+            <!-- สายไฟประดับ -->
+            <path class="tree-garland-line" d="M135 182 Q200 205 268 182" fill="none" stroke="#fde047" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4 4" />
+            <path class="tree-garland-line" d="M100 278 Q200 308 302 278" fill="none" stroke="#fde047" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4 4" />
+            <path class="tree-garland-line" d="M68 375 Q200 408 332 375" fill="none" stroke="#fde047" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4 4" />
+
+            <!-- ดวงไฟกระพริบหลากสี -->
+            <circle cx="152" cy="186" r="4.2" fill="#fde047" style="color:#fde047" class="twinkle-1" />
+            <circle cx="200" cy="193" r="4" fill="#38bdf8" style="color:#38bdf8" class="twinkle-2" />
+            <circle cx="248" cy="186" r="4.2" fill="#fb7185" style="color:#fb7185" class="twinkle-3" />
+
+            <circle cx="122" cy="286" r="4.6" fill="#38bdf8" style="color:#38bdf8" class="twinkle-2" />
+            <circle cx="174" cy="295" r="4.6" fill="#fde047" style="color:#fde047" class="twinkle-1" />
+            <circle cx="226" cy="295" r="4.6" fill="#a78bfa" style="color:#a78bfa" class="twinkle-3" />
+            <circle cx="278" cy="286" r="4.6" fill="#fb7185" style="color:#fb7185" class="twinkle-1" />
+
+            <circle cx="92" cy="382" r="5" fill="#fde047" style="color:#fde047" class="twinkle-3" />
+            <circle cx="146" cy="393" r="4.8" fill="#fb7185" style="color:#fb7185" class="twinkle-1" />
+            <circle cx="200" cy="397" r="5" fill="#34d399" style="color:#34d399" class="twinkle-2" />
+            <circle cx="254" cy="393" r="4.8" fill="#38bdf8" style="color:#38bdf8" class="twinkle-3" />
+            <circle cx="308" cy="382" r="5" fill="#fde047" style="color:#fde047" class="twinkle-2" />
+          </g>
+
+          <!-- ดาวบนยอดไม้ (อยู่นิ่งสนิท ไม่เคลื่อนไหว) -->
+          <g>
+            <circle cx="200" cy="52" r="46" fill="url(#starGlow)" />
+            <g opacity="0.55">
+              <line x1="200" y1="8" x2="200" y2="96" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="3 5" />
+              <line x1="156" y1="52" x2="244" y2="52" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="3 5" />
+              <line x1="169" y1="21" x2="231" y2="83" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="2 6" />
+              <line x1="231" y1="21" x2="169" y2="83" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="2 6" />
+            </g>
+            <polygon
+              points="200,16 211,40 237,43 217,60 223,85 200,72 177,85 183,60 163,43 189,40"
+              fill="#facc15"
+              stroke="#fef08a"
+              stroke-width="2"
+              style="filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.75));"
+            />
+          </g>
+
+          <!-- กล่องของขวัญตกแต่งใต้ต้นไม้ -->
+          <g class="gift-bob">
+            <rect x="108" y="442" width="34" height="28" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+            <rect x="122" y="442" width="6" height="28" fill="#facc15" />
+            <rect x="108" y="453" width="34" height="5" fill="#facc15" />
+            <rect x="252" y="445" width="36" height="26" rx="4" fill="#0d9488" stroke="#115e59" stroke-width="1.5" />
+            <rect x="267" y="445" width="6" height="26" fill="#fb7185" />
+            <rect x="252" y="455" width="36" height="5" fill="#fb7185" />
+            <rect x="230" y="454" width="24" height="19" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.2" />
+            <rect x="240" y="454" width="4" height="19" fill="#fef08a" />
+          </g>
+        </svg>
+
+        <!-- ชั้นวางของตกแต่ง (ความทรงจำ) -->
+        <div id="ornaments-layer" class="absolute inset-0"></div>
+
+        <!-- ข้อความชวนแขวนเมื่อต้นไม้ยังว่าง -->
+        <div id="empty-tree-hint" class="hidden absolute inset-x-0 bottom-20 flex justify-center z-20 px-4">
+          <button
+            onclick="openCreateModal()"
+            class="glass-card px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-amber-200 hover:border-amber-300 transition shadow-lg"
+          >
+            ✨ ต้นไม้ยังว่างอยู่ มาเป็นคนแรกที่แขวนความทรงจำกันเลย!
+          </button>
+        </div>
+
+        <!-- สถานะกำลังโหลด -->
+        <div id="tree-loading" class="hidden absolute inset-0 flex items-center justify-center bg-black/30 rounded-3xl backdrop-blur-[2px] z-40">
+          <div class="glass-card px-5 py-3 rounded-2xl text-sm text-amber-200 flex items-center gap-2.5">
+            <span class="animate-spin inline-block">❄️</span> กำลังโหลดต้นคริสต์มาส...
+          </div>
+        </div>
+      </div>
+
+      <!-- เปลี่ยนหน้าต้นไม้ -->
+      <div class="mt-4 flex flex-col items-center gap-3">
+        <div id="pagination-controls" class="hidden flex items-center gap-3">
+          <button
+            onclick="changeTreePage(-1)"
+            id="btn-prev-tree"
+            class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-xs transition"
+          >
+            ← ต้นก่อนหน้า
+          </button>
+          <span id="tree-page-label" class="text-xs sm:text-sm text-amber-200 font-medium">ต้นที่ 1 / 1</span>
+          <button
+            onclick="changeTreePage(1)"
+            id="btn-next-tree"
+            class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 text-xs transition"
+          >
+            ต้นถัดไป →
+          </button>
+        </div>
+
+        <p id="total-count-label" class="text-xs text-emerald-300/75">
+          ความทรงจำทั้งหมดบนต้นไม้: 0 ชิ้น
+        </p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= MODAL 1: บันทึกความทรงจำ (เลือกสาธารณะ หรือ ล็อกรหัส 6 หลัก) ================= -->
+  <div id="modal-create" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-card modal-pop w-full max-w-md rounded-3xl p-5 sm:p-6 max-h-[92dvh] overflow-y-auto relative">
+      <button onclick="closeModal('modal-create')" class="absolute top-4 right-4 text-emerald-200/70 hover:text-white text-xl">✕</button>
+
+      <!-- แถบบอกขั้นตอน (แสดงเมื่อเลือกโหมดล็อกรหัส 6 หลัก) -->
+      <div id="create-step-bars" class="flex items-center gap-1.5 mb-4 pr-6">
+        <div id="step-bar-1" class="h-1.5 flex-1 rounded-full bg-amber-400 transition"></div>
+        <div id="step-bar-2" class="h-1.5 flex-1 rounded-full bg-white/15 transition"></div>
+        <div id="step-bar-3" class="h-1.5 flex-1 rounded-full bg-white/15 transition"></div>
+      </div>
+
+      <h3 id="create-modal-title" class="font-festive text-2xl font-bold text-amber-300 mb-1">บันทึกความทรงจำ ✨</h3>
+      <p id="create-modal-desc" class="text-xs text-emerald-200/75 mb-4">เขียนคำอธิษฐาน แนบรูปภาพ และเลือกว่าจะเปิดสาธารณะหรือล็อกรหัส</p>
+
+      <!-- ขั้นตอนที่ 1: เขียนข้อความ + อัปโหลดรูป + เลือกความเป็นส่วนตัว -->
+      <div id="create-step-1" class="space-y-4">
+        <!-- เลือกโหมดการเปิดดู -->
+        <div>
+          <label class="block text-sm text-amber-200 mb-1.5">การเข้าถึงความทรงจำ</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="privacy-opt-public"
+              onclick="selectPrivacyMode('public')"
+              class="p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5"
+            >
+              <span class="text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <span>🌐</span><span>คำอวยพรสาธารณะ</span>
+              </span>
+              <span class="text-[10px] sm:text-[11px] opacity-80 leading-snug">ทุกคนบนต้นไม้แตะอ่านได้ทันที</span>
+            </button>
+
+            <button
+              type="button"
+              id="privacy-opt-private"
+              onclick="selectPrivacyMode('private')"
+              class="p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5"
+            >
+              <span class="text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <span>🔐</span><span>ล็อกรหัสผ่าน 6 หลัก</span>
+              </span>
+              <span class="text-[10px] sm:text-[11px] opacity-80 leading-snug">ต้องใส่รหัส 6 หลักจึงจะเปิดดูได้</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm text-amber-200 mb-1.5">คำอธิษฐาน / ความทรงจำของคุณ *</label>
+          <textarea
+            id="input-message"
+            rows="4"
+            maxlength="800"
+            placeholder="เขียนสิ่งที่อยากอธิษฐาน คำอวยพร หรือความทรงจำดีๆ ในปีนี้..."
+            class="w-full p-3.5 rounded-xl bg-black/35 border border-emerald-400/30 text-white placeholder-emerald-200/40 text-sm focus:outline-none focus:border-amber-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm text-amber-200 mb-1.5">แนบรูปภาพความทรงจำ (ไม่บังคับ)</label>
+          <label class="block border-2 border-dashed border-emerald-400/35 hover:border-amber-400/70 rounded-xl p-3.5 text-center cursor-pointer transition bg-black/20">
+            <input id="input-photo" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelect(event)" />
+            <div id="photo-placeholder">
+              <p class="text-2xl mb-1">📸</p>
+              <p class="text-xs text-emerald-100">แตะเพื่อเลือกรูปภาพ</p>
+              <p class="text-[11px] text-emerald-300/60 mt-0.5">ระบบจะย่อขนาดรูปและจัดเก็บลง Google Drive อัตโนมัติ</p>
+            </div>
+            <div id="photo-preview-wrap" class="hidden">
+              <img id="photo-preview" src="" alt="preview" class="max-h-40 mx-auto rounded-lg object-contain mb-2" />
+              <span class="text-xs text-amber-300 underline">เปลี่ยนรูปภาพ</span>
+            </div>
+          </label>
+        </div>
+
+        <button
+          id="btn-step1-action"
+          onclick="handleStep1Action()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 text-white font-semibold transition"
+        >
+          แขวนคำอวยพรสาธารณะบนต้นไม้ 🎄
+        </button>
+      </div>
+
+      <!-- ขั้นตอนที่ 2: ตั้งรหัส PIN 6 หลัก (เฉพาะโหมดส่วนตัว) -->
+      <div id="create-step-2" class="hidden space-y-4">
+        <div>
+          <label class="block text-sm text-amber-200 mb-1.5">ตั้งรหัสผ่าน 6 หลัก (ตัวเลขเท่านั้น)</label>
+          <input
+            id="input-pin"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="••••••"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            class="w-full py-3 px-4 text-center text-2xl tracking-[0.5em] rounded-xl bg-black/40 border border-emerald-400/35 text-amber-300 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm text-amber-200 mb-1.5">ยืนยันรหัสผ่าน 6 หลักอีกครั้ง</label>
+          <input
+            id="input-pin-confirm"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="••••••"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            class="w-full py-3 px-4 text-center text-2xl tracking-[0.5em] rounded-xl bg-black/40 border border-emerald-400/35 text-amber-300 focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-emerald-200/80 cursor-pointer">
+          <input id="chk-show-pin" type="checkbox" onchange="togglePinVisibility(this.checked)" class="rounded" />
+          แสดงตัวเลขรหัสผ่าน
+        </label>
+
+        <div class="flex gap-2.5 pt-2">
+          <button
+            onclick="goToStep(1)"
+            class="w-1/3 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm transition"
+          >
+            ← กลับ
+          </button>
+          <button
+            onclick="goToStep(3)"
+            class="w-2/3 py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 text-white font-semibold transition"
+          >
+            ตรวจสอบรหัสก่อนบันทึก →
+          </button>
+        </div>
+      </div>
+
+      <!-- ขั้นตอนที่ 3: ยืนยันรหัส 6 หลักและเตือนให้แคปหน้าจอเก็บไว้ (เฉพาะโหมดส่วนตัว) -->
+      <div id="create-step-3" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/45 text-center">
+          <p class="text-xs text-amber-200 mb-2.5">รหัสผ่าน 6 หลักของคุณสำหรับเปิดดูความทรงจำ</p>
+          <div id="confirm-pin-boxes" class="flex justify-center gap-1.5 sm:gap-2 mb-3"></div>
+          <button
+            type="button"
+            onclick="copyCurrentPin()"
+            id="btn-copy-pin"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/35 hover:bg-black/50 border border-amber-300/30 text-xs text-amber-200 transition"
+          >
+            📋 คัดลอกรหัส 6 หลัก
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-100 leading-relaxed">
+          ⚠️ <b>คำเตือนสำคัญ:</b> กรุณาจดหรือ <b>แคปหน้าจอนี้เก็บไว้ทันที</b> ระบบไม่มีปุ่มรีเซ็ตรหัสผ่านอัตโนมัติ หากลืมรหัสจะไม่สามารถเปิดดูความทรงจำได้ด้วยตนเอง
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-emerald-100 cursor-pointer p-2.5 rounded-xl bg-black/25 border border-white/10">
+          <input id="chk-pin-saved" type="checkbox" onchange="toggleSubmitButton()" class="mt-0.5 rounded accent-amber-400" />
+          <span>ฉันจดจำหรือแคปหน้าจอรหัสผ่าน 6 หลักนี้เก็บไว้เรียบร้อยแล้ว</span>
+        </label>
+
+        <div class="flex gap-2.5 pt-1">
+          <button
+            onclick="goToStep(2)"
+            class="w-1/3 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm transition"
+          >
+            ← แก้ไข
+          </button>
+          <button
+            id="btn-submit-memory"
+            onclick="submitMemory()"
+            disabled
+            class="w-2/3 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 disabled:opacity-40 disabled:cursor-not-allowed text-emerald-950 font-semibold hover:brightness-105 transition"
+          >
+            ยืนยันแขวนบนต้นไม้ 🎄
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: การ์ดสรุปหลังบันทึกสำเร็จ (พร้อมปุ่มเซฟเป็น PNG) ================= -->
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card modal-pop w-full max-w-sm rounded-3xl p-6 text-center relative border-amber-400/50">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs mb-3">
+        ✅ แขวนความทรงจำสำเร็จแล้ว
+      </div>
+
+      <div id="receipt-avatar" class="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-amber-300 shadow-lg mb-2"></div>
+      <h3 id="receipt-name" class="font-festive text-xl font-bold text-amber-300"></h3>
+      <p id="receipt-subtitle" class="text-xs text-emerald-200/75 mb-4">บันทึกรูปการ์ดนี้ลงเครื่องไว้กันลืมได้เลย</p>
+
+      <!-- กล่องแสดง PIN (แสดงเฉพาะโหมดล็อกรหัส) -->
+      <div id="receipt-pin-section" class="bg-black/35 rounded-2xl p-4 border border-amber-300/30 mb-4">
+        <p class="text-[11px] text-amber-200/80 mb-2">รหัสผ่าน 6 หลักของคุณ</p>
+        <div id="receipt-pin-boxes" class="flex justify-center gap-1.5"></div>
+      </div>
+
+      <!-- กล่องแสดงสถานะสาธารณะ (แสดงเฉพาะโหมดสาธารณะ) -->
+      <div id="receipt-public-section" class="hidden bg-sky-500/15 rounded-2xl p-4 border border-sky-300/35 mb-4">
+        <p class="text-xs sm:text-sm text-sky-200 font-medium">🌐 โหมดคำอวยพรสาธารณะ</p>
+        <p class="text-[11px] text-emerald-100/80 mt-1">ทุกคนสามารถแตะที่ตัวละครของคุณบนต้นไม้เพื่ออ่านคำอวยพรได้ทันที</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          id="btn-download-receipt-png"
+          onclick="downloadReceiptCardPng()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-semibold hover:brightness-105 shadow-lg shadow-amber-500/20 transition active:scale-[0.98] flex items-center justify-center gap-2"
+        >
+          <span>📥</span>
+          <span>บันทึกรูปการ์ดเก็บไว้ (PNG)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="closeModal('modal-receipt')"
+          class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 text-sm transition"
+        >
+          กลับไปดูต้นคริสต์มาส 🎄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: กรอกรหัสผ่าน 6 หลักเพื่อเปิดดู ================= -->
+  <div id="modal-unlock" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card modal-pop w-full max-w-sm rounded-3xl p-6 text-center relative">
+      <button onclick="closeModal('modal-unlock')" class="absolute top-4 right-4 text-emerald-200/70 hover:text-white text-xl">✕</button>
+
+      <div id="unlock-avatar" class="w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-amber-300 shadow-lg mb-3"></div>
+      <h3 id="unlock-owner-name" class="font-festive text-xl font-bold text-amber-300"></h3>
+      <p class="text-xs text-emerald-200/75 mt-1 mb-5">กรอกรหัสผ่าน 6 หลัก เพื่อเปิดดูความทรงจำนี้</p>
+
+      <input
+        id="input-unlock-pin"
+        type="password"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="••••••"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        onkeydown="if(event.key==='Enter') unlockMemory()"
+        class="w-full py-3 px-4 text-center text-2xl tracking-[0.5em] rounded-xl bg-black/40 border border-emerald-400/35 text-amber-300 focus:outline-none focus:border-amber-400 mb-3"
+      />
+
+      <p id="unlock-error" class="hidden text-xs text-rose-400 mb-3"></p>
+
+      <button
+        id="btn-unlock-submit"
+        onclick="unlockMemory()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 text-white font-semibold transition"
+      >
+        ปลดล็อกความทรงจำ 🔓
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: แสดงความทรงจำที่เปิดดู ================= -->
+  <div id="modal-view" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card modal-pop w-full max-w-md rounded-3xl p-6 max-h-[90dvh] overflow-y-auto relative">
+      <button onclick="closeModal('modal-view')" class="absolute top-4 right-4 text-emerald-200/70 hover:text-white text-xl">✕</button>
+
+      <div class="flex items-center gap-3 mb-4 pb-3 border-b border-emerald-400/20 pr-6">
+        <div id="view-avatar" class="w-14 h-14 rounded-full overflow-hidden border-2 border-amber-300/80 shadow-md shrink-0"></div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 id="view-name" class="font-festive text-xl font-bold text-amber-300 leading-tight truncate"></h3>
+            <span id="view-privacy-badge" class="px-2 py-0.5 rounded-full text-[10px] font-medium"></span>
+          </div>
+          <p id="view-timestamp" class="text-[11px] text-emerald-300/70 mt-0.5"></p>
+        </div>
+      </div>
+
+      <div id="view-photo-wrap" class="hidden mb-4">
+        <img
+          id="view-photo"
+          src=""
+          alt="memory"
+          onerror="handleViewPhotoError(this)"
+          class="w-full max-h-72 object-cover rounded-2xl border border-amber-300/25 shadow-lg"
+        />
+      </div>
+
+      <div class="bg-black/30 rounded-2xl p-4 border border-emerald-400/20">
+        <p class="text-[11px] text-amber-300/80 mb-1.5">คำอธิษฐาน / ความทรงจำ:</p>
+        <p id="view-message" class="text-sm sm:text-base text-emerald-50 whitespace-pre-wrap leading-relaxed"></p>
+      </div>
+
+      <button
+        onclick="closeModal('modal-view')"
+        class="w-full mt-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm transition"
+      >
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: หน้าแอดมิน (Admin Panel) ================= -->
+  <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card modal-pop w-full max-w-4xl rounded-3xl p-4 sm:p-6 max-h-[92dvh] flex flex-col relative">
+      <button onclick="closeModal('modal-admin')" class="absolute top-4 right-4 text-emerald-200/70 hover:text-white text-xl z-10">✕</button>
+
+      <!-- ส่วนล็อกอินแอดมิน -->
+      <div id="admin-login-view" class="max-w-sm mx-auto w-full py-6 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl mb-3">
+          🛡️
+        </div>
+        <h3 class="font-festive text-2xl font-bold text-amber-300 mb-1">เข้าสู่ระบบแอดมิน</h3>
+        <p class="text-xs text-emerald-200/75 mb-5">กรอกรหัสผ่านผู้ดูแลระบบเพื่อจัดการความทรงจำทั้งหมด</p>
+
+        <input
+          id="input-admin-password"
+          type="password"
+          placeholder="รหัสผ่านแอดมิน..."
+          onkeydown="if(event.key==='Enter') loginAdmin()"
+          class="w-full px-4 py-3 rounded-xl bg-black/40 border border-emerald-400/35 text-center text-white focus:outline-none focus:border-amber-400 mb-3"
+        />
+        <p id="admin-login-error" class="hidden text-xs text-rose-400 mb-3"></p>
+
+        <button
+          id="btn-admin-login"
+          onclick="loginAdmin()"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-semibold hover:brightness-105 transition"
+        >
+          เข้าสู่ระบบจัดการ
+        </button>
+      </div>
+
+      <!-- ส่วนแดชบอร์ดแอดมิน -->
+      <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col min-h-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 pr-8 pb-3 border-b border-emerald-400/20">
+          <div>
+            <h3 class="font-festive text-xl sm:text-2xl font-bold text-amber-300">🛡️ ระบบจัดการความทรงจำ (Admin)</h3>
+            <p class="text-[11px] sm:text-xs text-emerald-200/75">ดูข้อความ รูปภาพ รหัส PIN 6 หลัก และลบข้อมูลที่ไม่เหมาะสม</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="fetchAdminData()"
+              class="px-3 py-1.5 rounded-lg bg-emerald-700/50 hover:bg-emerald-600/60 border border-emerald-400/30 text-xs text-emerald-100 transition"
+            >
+              🔄 รีเฟรช
+            </button>
+            <button
+              onclick="logoutAdmin()"
+              class="px-3 py-1.5 rounded-lg bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/30 text-xs text-rose-200 transition"
+            >
+              ออกจากระบบ
+            </button>
+          </div>
+        </div>
+
+        <!-- สรุปสถิติ + ช่องค้นหา -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10">
+            <p class="text-[11px] text-emerald-300/75">ความทรงจำทั้งหมด</p>
+            <p id="admin-stat-total" class="text-lg sm:text-xl font-bold text-amber-300">0</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/30 border border-white/10">
+            <p class="text-[11px] text-emerald-300/75">รายการที่มีรูปภาพ</p>
+            <p id="admin-stat-photos" class="text-lg sm:text-xl font-bold text-sky-300">0</p>
+          </div>
+          <div class="col-span-2 flex items-center">
+            <input
+              id="admin-search-input"
+              type="text"
+              oninput="renderAdminList()"
+              placeholder="🔍 ค้นหาชื่อ, ข้อความ หรือรหัส PIN..."
+              class="w-full h-full px-3.5 py-2.5 rounded-xl bg-black/35 border border-emerald-400/25 text-xs sm:text-sm text-white placeholder-emerald-200/45 focus:outline-none focus:border-amber-400"
+            />
+          </div>
+        </div>
+
+        <!-- รายการข้อมูลทั้งหมด -->
+        <div id="admin-list-container" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่าหลัก
+    // =========================================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzf0o_8O9yfXYmtdQlo4ChOIxuKY_gEjApZV6yGzRwGHVmemWj9wPnLhEMKybAegHmXtA/exec';
+    const YOUTUBE_VIDEO_ID = '0iZK-dLno4E';
+    const PROFILE_STORAGE_KEY = 'xmas_user_profile_v2';
+    const ADMIN_SESSION_KEY = 'xmas_admin_pass_v1';
+    const TREE_THEME_STORAGE_KEY = 'xmas_tree_theme_v1';
+
+    // =========================================================================
+    // ธีมสีของต้นคริสต์มาสและฉากหลัง
+    // =========================================================================
+    const TREE_THEMES = [
+      {
+        id: 'classic',
+        label: 'เขียวคลาสสิก',
+        dot: '#1b744e',
+        g1: ['#228b5e', '#0f4c36'],
+        g2: ['#1b744e', '#0c3f2c'],
+        g3: ['#166242', '#0a3324'],
+        frost: 'rgba(255, 255, 255, 0.22)',
+        garland: '#fde047',
+        bodyBg: 'radial-gradient(circle at 50% 0%, #16463b 0%, #091e1a 55%, #040e0d 100%)',
+        auroraBg: 'radial-gradient(ellipse at 25% 40%, rgba(16, 185, 129, 0.22), transparent 58%), radial-gradient(ellipse at 75% 30%, rgba(56, 189, 248, 0.16), transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.10), transparent 60%)'
+      },
+      {
+        id: 'snowy',
+        label: 'สนหิมะขาว',
+        dot: '#bae6fd',
+        g1: ['#ffffff', '#bae6fd'],
+        g2: ['#e0f2fe', '#7dd3fc'],
+        g3: ['#bae6fd', '#38bdf8'],
+        frost: 'rgba(255, 255, 255, 0.85)',
+        garland: '#0284c7',
+        bodyBg: 'radial-gradient(circle at 50% 0%, #1e3a5f 0%, #0c192c 55%, #050b14 100%)',
+        auroraBg: 'radial-gradient(ellipse at 25% 40%, rgba(125, 211, 252, 0.26), transparent 58%), radial-gradient(ellipse at 75% 30%, rgba(196, 181, 253, 0.18), transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.12), transparent 60%)'
+      },
+      {
+        id: 'pink',
+        label: 'ชมพูพาสเทล',
+        dot: '#f472b6',
+        g1: ['#fbcfe8', '#ec4899'],
+        g2: ['#f9a8d4', '#db2777'],
+        g3: ['#f472b6', '#be185d'],
+        frost: 'rgba(255, 241, 242, 0.55)',
+        garland: '#fef08a',
+        bodyBg: 'radial-gradient(circle at 50% 0%, #4c1d3d 0%, #240d1d 55%, #11050d 100%)',
+        auroraBg: 'radial-gradient(ellipse at 25% 40%, rgba(244, 114, 182, 0.24), transparent 58%), radial-gradient(ellipse at 75% 30%, rgba(251, 113, 133, 0.18), transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(254, 240, 138, 0.12), transparent 60%)'
+      },
+      {
+        id: 'midnight',
+        label: 'ฟ้าครามราตรี',
+        dot: '#0284c7',
+        g1: ['#38bdf8', '#1d4ed8'],
+        g2: ['#0284c7', '#1e40af'],
+        g3: ['#0369a1', '#1e3a8a'],
+        frost: 'rgba(224, 242, 254, 0.42)',
+        garland: '#fde047',
+        bodyBg: 'radial-gradient(circle at 50% 0%, #172554 0%, #0b132b 55%, #040712 100%)',
+        auroraBg: 'radial-gradient(ellipse at 25% 40%, rgba(56, 189, 248, 0.24), transparent 58%), radial-gradient(ellipse at 75% 30%, rgba(129, 140, 248, 0.20), transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, 0.10), transparent 60%)'
+      },
+      {
+        id: 'gold',
+        label: 'ทองแชมเปญ',
+        dot: '#eab308',
+        g1: ['#fef08a', '#ca8a04'],
+        g2: ['#fde047', '#a16207'],
+        g3: ['#facc15', '#854d0e'],
+        frost: 'rgba(254, 249, 195, 0.55)',
+        garland: '#ffffff',
+        bodyBg: 'radial-gradient(circle at 50% 0%, #452711 0%, #1f1107 55%, #0d0703 100%)',
+        auroraBg: 'radial-gradient(ellipse at 25% 40%, rgba(250, 204, 21, 0.24), transparent 58%), radial-gradient(ellipse at 75% 30%, rgba(251, 146, 60, 0.18), transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(254, 243, 199, 0.12), transparent 60%)'
+      }
+    ];
+
+    let activeTreeThemeId = 'classic';
+
+    function renderTreeThemeBar() {
+      const bar = document.getElementById('tree-theme-bar');
+      if (!bar) return;
+
+      bar.innerHTML = TREE_THEMES.map(theme => {
+        const isActive = theme.id === activeTreeThemeId;
+        return `
+          <button
+            type="button"
+            onclick="applyTreeTheme('${theme.id}')"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium transition ${
+              isActive
+                ? 'bg-amber-400/25 border border-amber-300 text-amber-200 shadow-sm scale-[1.03]'
+                : 'bg-white/5 hover:bg-white/15 border border-transparent text-emerald-100/80'
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-white/50 shrink-0 shadow-inner" style="background:${theme.dot};"></span>
+            <span>${theme.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyTreeTheme(themeId) {
+      const theme = TREE_THEMES.find(t => t.id === themeId) || TREE_THEMES[0];
+      activeTreeThemeId = theme.id;
+      localStorage.setItem(TREE_THEME_STORAGE_KEY, theme.id);
+
+      const g1Top = document.getElementById('treeGrad1-top');
+      const g1Bot = document.getElementById('treeGrad1-bot');
+      const g2Top = document.getElementById('treeGrad2-top');
+      const g2Bot = document.getElementById('treeGrad2-bot');
+      const g3Top = document.getElementById('treeGrad3-top');
+      const g3Bot = document.getElementById('treeGrad3-bot');
+
+      if (g1Top && g1Bot) {
+        g1Top.setAttribute('stop-color', theme.g1[0]);
+        g1Bot.setAttribute('stop-color', theme.g1[1]);
+        g2Top.setAttribute('stop-color', theme.g2[0]);
+        g2Bot.setAttribute('stop-color', theme.g2[1]);
+        g3Top.setAttribute('stop-color', theme.g3[0]);
+        g3Bot.setAttribute('stop-color', theme.g3[1]);
+      }
+
+      document.querySelectorAll('.tree-frost-line').forEach(el => {
+        el.setAttribute('stroke', theme.frost);
+      });
+
+      document.querySelectorAll('.tree-garland-line').forEach(el => {
+        el.setAttribute('stroke', theme.garland);
+      });
+
+      document.body.style.background = theme.bodyBg;
+      const auroraEl = document.getElementById('aurora-bg');
+      if (auroraEl) {
+        auroraEl.style.background = theme.auroraBg;
+      }
+
+      renderTreeThemeBar();
+    }
+
+    // =========================================================================
+    // ระบบเพลง YouTube เล่นทันทีเมื่อเปิดเว็บ + ปลดล็อกเสียงอัตโนมัติ
+    // =========================================================================
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytPlaying = false;
+    let ytMuted = false;
+    let ytHasError = false;
+    let userPausedManually = false;
+
+    function loadYouTubeApi() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+      addFirstInteractionListeners();
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 1,
+        mute: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        playlist: YOUTUBE_VIDEO_ID,
+        playsinline: 1,
+        rel: 0,
+        enablejsapi: 1
+      };
+      if (window.location.protocol.startsWith('http')) {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player('yt-bgm-player', {
+        height: '2',
+        width: '2',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: playerVars,
+        events: {
+          onReady: onYtPlayerReady,
+          onStateChange: onYtPlayerStateChange,
+          onError: onYtPlayerError
+        }
+      });
+    };
+
+    function onYtPlayerReady(event) {
+      ytReady = true;
+      event.target.setVolume(80);
+      event.target.mute();
+      event.target.playVideo();
+
+      setTimeout(() => {
+        if (userPausedManually || !ytPlayer) return;
+        try {
+          ytPlayer.unMute();
+          ytPlayer.playVideo();
+          setTimeout(() => {
+            if (!ytPlayer || userPausedManually) return;
+            const state = ytPlayer.getPlayerState();
+            if (state !== YT.PlayerState.PLAYING) {
+              ytPlayer.mute();
+              ytPlayer.playVideo();
+              ytMuted = true;
+              updateMusicUI('muted_playing');
+            } else {
+              ytMuted = ytPlayer.isMuted();
+              updateMusicUI(ytMuted ? 'muted_playing' : 'playing');
+            }
+          }, 350);
+        } catch (e) {}
+      }, 250);
+    }
+
+    function onYtPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        ytPlaying = true;
+        ytHasError = false;
+        ytMuted = ytPlayer && ytPlayer.isMuted ? ytPlayer.isMuted() : false;
+        if (!ytMuted) {
+          removeFirstInteractionListeners();
+          updateMusicUI('playing');
+        } else {
+          updateMusicUI('muted_playing');
+        }
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        ytPlaying = false;
+        if (userPausedManually) {
+          updateMusicUI('paused');
+        }
+      } else if (event.data === YT.PlayerState.ENDED) {
+        ytPlayer.seekTo(0);
+        ytPlayer.playVideo();
+      }
+    }
+
+    function onYtPlayerError() {
+      ytHasError = true;
+      ytPlaying = false;
+      updateMusicUI('error');
+    }
+
+    function handleFirstInteraction(e) {
+      if (userPausedManually || ytHasError) {
+        removeFirstInteractionListeners();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest('#btn-music-toggle')) {
+        removeFirstInteractionListeners();
+        return;
+      }
+
+      if (ytReady && ytPlayer) {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(80);
+          ytPlayer.playVideo();
+          ytMuted = false;
+          ytPlaying = true;
+          updateMusicUI('playing');
+          removeFirstInteractionListeners();
+        } catch (err) {}
+      }
+    }
+
+    function addFirstInteractionListeners() {
+      document.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+      document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+      document.addEventListener('click', handleFirstInteraction, { passive: true });
+      document.addEventListener('keydown', handleFirstInteraction, { passive: true });
+    }
+
+    function removeFirstInteractionListeners() {
+      document.removeEventListener('pointerdown', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('keydown', handleFirstInteraction);
+    }
+
+    function toggleMusic() {
+      if (ytHasError) {
+        const isLocalFile = window.location.protocol === 'file:';
+        const hint = isLocalFile
+          ? 'คุณกำลังเปิดไฟล์จากเครื่องโดยตรง (file://) กรุณาเปิดผ่านลิงก์เว็บจริง (https://) เพื่อให้ YouTube เล่นเสียงได้'
+          : 'YouTube ไม่สามารถเล่นคลิปนี้ในหน้าเว็บได้';
+        if (confirm(`${hint}\n\nกด "ตกลง" เพื่อเปิดฟังเพลงบน YouTube โดยตรง`)) {
+          window.open(`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`, '_blank');
+        }
+        return;
+      }
+
+      removeFirstInteractionListeners();
+
+      if (!ytReady || !ytPlayer) {
+        updateMusicUI('loading');
+        return;
+      }
+
+      if (ytPlaying && ytMuted) {
+        userPausedManually = false;
+        ytPlayer.unMute();
+        ytPlayer.setVolume(80);
+        ytMuted = false;
+        updateMusicUI('playing');
+        return;
+      }
+
+      if (ytPlaying) {
+        userPausedManually = true;
+        ytPlayer.pauseVideo();
+      } else {
+        userPausedManually = false;
+        ytPlayer.unMute();
+        ytPlayer.setVolume(80);
+        ytPlayer.playVideo();
+      }
+    }
+
+    function updateMusicUI(state) {
+      const btn = document.getElementById('btn-music-toggle');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+
+      if (state === 'playing') {
+        icon.textContent = '🎵';
+        label.textContent = 'กำลังเล่นเพลง';
+        btn.classList.add('music-playing', 'border-amber-300');
+      } else if (state === 'muted_playing') {
+        icon.textContent = '🔊';
+        label.textContent = 'แตะเพื่อเปิดเสียง';
+        btn.classList.add('music-playing', 'border-amber-300');
+      } else if (state === 'loading') {
+        icon.textContent = '⏳';
+        label.textContent = 'กำลังเริ่มเพลง...';
+        btn.classList.remove('music-playing', 'border-amber-300');
+      } else if (state === 'error') {
+        icon.textContent = '⚠️';
+        label.textContent = 'เล่น YouTube ไม่ได้';
+        btn.classList.remove('music-playing', 'border-amber-300');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'ปิดเพลงอยู่';
+        btn.classList.remove('music-playing', 'border-amber-300');
+      }
+    }
+
+    // =========================================================================
+    // ตัวเลือกสำหรับปรับแต่งตัวละคร
+    // =========================================================================
+    const SKIN_OPTIONS = [
+      { id: 'white', label: 'ขาวอ่อน', fill: '#FFFDF8', stroke: '#E4DDD2' },
+      { id: 'pink', label: 'ขาวชมพู', fill: '#FFE7EC', stroke: '#F0C0CC' },
+      { id: 'cream', label: 'ครีมอบอุ่น', fill: '#FDEBD0', stroke: '#E5C79E' },
+      { id: 'peach', label: 'พีช', fill: '#FFD5BE', stroke: '#E4AF93' },
+      { id: 'tan', label: 'น้ำผึ้ง', fill: '#E3B48C', stroke: '#C28F66' },
+      { id: 'snow', label: 'ฟ้าหิมะ', fill: '#E6F5FB', stroke: '#B4D6E6' }
+    ];
+
+    const FACE_OPTIONS = [
+      { id: 'smile', label: 'ยิ้ม', icon: '😊' },
+      { id: 'neutral', label: 'ไม่ยิ้ม', icon: '😐' },
+      { id: 'angry', label: 'อารมณ์เสีย', icon: '😠' },
+      { id: 'inlove', label: 'อินเลิฟ', icon: '😍' },
+      { id: 'wink', label: 'ขยิบตา', icon: '😉' },
+      { id: 'shy', label: 'เขินอาย', icon: '😳' }
+    ];
+
+    const HAIR_OPTIONS = [
+      { id: 'none', label: 'ไม่มีผม', icon: '🫧' },
+      { id: 'short', label: 'ผมสั้น', icon: '👦' },
+      { id: 'bangs', label: 'ผมหน้าม้า', icon: '👧' },
+      { id: 'long', label: 'ผมยาว', icon: '👩' },
+      { id: 'bob', label: 'ผมบ๊อบ', icon: '👱' },
+      { id: 'twin', label: 'มัดแกละ', icon: '🎀' }
+    ];
+
+    const HAIR_COLOR_OPTIONS = [
+      { id: 'black', label: 'ดำ', fill: '#272324', stroke: '#121011' },
+      { id: 'brown', label: 'น้ำตาล', fill: '#6D442B', stroke: '#4A2B18' },
+      { id: 'blonde', label: 'ทอง', fill: '#EAB34B', stroke: '#B88222' },
+      { id: 'pink', label: 'ชมพู', fill: '#F472B6', stroke: '#DB2777' },
+      { id: 'red', label: 'แดง', fill: '#C83232', stroke: '#8F1D1D' },
+      { id: 'silver', label: 'เงิน', fill: '#DCE4EE', stroke: '#94A3B8' }
+    ];
+
+    const GLASSES_OPTIONS = [
+      { id: 'none', label: 'ไม่ใส่แว่น', icon: '🚫' },
+      { id: 'round', label: 'แว่นกลม', icon: '👓' },
+      { id: 'square', label: 'แว่นเหลี่ยม', icon: '🤓' },
+      { id: 'sunglasses', label: 'แว่นกันแดด', icon: '🕶️' },
+      { id: 'heart', label: 'แว่นหัวใจ', icon: '💖' },
+      { id: 'star', label: 'แว่นดาว', icon: '⭐' }
+    ];
+
+    const HAT_OPTIONS = [
+      { id: 'santa', label: 'หมวกซานต้า', icon: '🎅' },
+      { id: 'reindeer', label: 'เขากวาง', icon: '🦌' },
+      { id: 'beanie', label: 'หมวกไหมพรม', icon: '🧶' },
+      { id: 'bow', label: 'โบว์แดง', icon: '🎀' },
+      { id: 'star', label: 'ดาวทอง', icon: '⭐' },
+      { id: 'none', label: 'ไม่ใส่หมวก', icon: '✨' }
+    ];
+
+    const BG_OPTIONS = [
+      { id: 'red', label: 'แดงคริสต์มาส', hex: '#B91C1C' },
+      { id: 'green', label: 'เขียวสน', hex: '#0F766E' },
+      { id: 'gold', label: 'ทองอบอุ่น', hex: '#B45309' },
+      { id: 'sky', label: 'ฟ้าหนาว', hex: '#0369A1' },
+      { id: 'berry', label: 'ชมพูเบอร์รี', hex: '#BE185D' },
+      { id: 'night', label: 'ม่วงกลางคืน', hex: '#4338CA' }
+    ];
+
+    const LEGACY_CHARACTERS = {
+      santa: { icon: '🎅', bg: '#DC2626' },
+      reindeer: { icon: '🦌', bg: '#B45309' },
+      snowman: { icon: '⛄', bg: '#0284C7' },
+      gingerbread: { icon: '🍪', bg: '#C2410C' },
+      elf: { icon: '🧝', bg: '#059669' },
+      penguin: { icon: '🐧', bg: '#334155' },
+      bear: { icon: '🐻‍❄️', bg: '#4F46E5' },
+      gift: { icon: '🎁', bg: '#E11D48' }
+    };
+
+    const ORNAMENT_SLOTS = [
+      { x: 50, y: 26 },
+      { x: 40, y: 38 }, { x: 60, y: 38 },
+      { x: 32, y: 51 }, { x: 50, y: 51 }, { x: 68, y: 51 },
+      { x: 25, y: 64 }, { x: 41.5, y: 64 }, { x: 58.5, y: 64 }, { x: 75, y: 64 },
+      { x: 18, y: 77 }, { x: 34, y: 77 }, { x: 50, y: 77 }, { x: 66, y: 77 }, { x: 82, y: 77 }
+    ];
+
+    let customChar = {
+      skin: 'pink',
+      face: 'smile',
+      hat: 'santa',
+      bg: 'red',
+      hair: 'bangs',
+      hairColor: 'brown',
+      glasses: 'none'
+    };
+
+    let activeCustomTab = 'face';
+    let userProfile = null;
+    let allMemories = [];
+    let hasLoadedMemories = false;
+    let currentTreePage = 0;
+    let compressedPhotoBase64 = '';
+    let selectedUnlockItem = null;
+    let selectedPrivacyMode = 'public';
+    let lastSavedReceipt = { pin: '', timestamp: '', isPublic: true };
+
+    // =========================================================================
+    // ฟังก์ชันสร้างและแปลงรหัสตัวละคร (Custom SVG)
+    // =========================================================================
+    function encodeCharacter(cfg) {
+      return `custom|${cfg.skin}|${cfg.face}|${cfg.hat}|${cfg.bg}|${cfg.hair}|${cfg.hairColor}|${cfg.glasses}`;
+    }
+
+    function decodeCharacter(str) {
+      if (typeof str === 'string' && str.startsWith('custom|')) {
+        const parts = str.split('|');
+        return {
+          isCustom: true,
+          skin: SKIN_OPTIONS.some(s => s.id === parts[1]) ? parts[1] : 'white',
+          face: FACE_OPTIONS.some(f => f.id === parts[2]) ? parts[2] : 'smile',
+          hat: HAT_OPTIONS.some(h => h.id === parts[3]) ? parts[3] : 'santa',
+          bg: BG_OPTIONS.some(b => b.id === parts[4]) ? parts[4] : 'red',
+          hair: HAIR_OPTIONS.some(h => h.id === parts[5]) ? parts[5] : 'none',
+          hairColor: HAIR_COLOR_OPTIONS.some(c => c.id === parts[6]) ? parts[6] : 'brown',
+          glasses: GLASSES_OPTIONS.some(g => g.id === parts[7]) ? parts[7] : 'none'
+        };
+      }
+      return { isCustom: false, legacyId: str || 'santa' };
+    }
+
+    function renderAvatarHTML(charStr) {
+      const parsed = decodeCharacter(charStr);
+
+      if (!parsed.isCustom) {
+        const legacy = LEGACY_CHARACTERS[parsed.legacyId] || LEGACY_CHARACTERS.santa;
+        return `
+          <div class="w-full h-full flex items-center justify-center text-2xl" style="background:${legacy.bg};">
+            ${legacy.icon}
+          </div>
+        `;
+      }
+
+      const skin = SKIN_OPTIONS.find(s => s.id === parsed.skin) || SKIN_OPTIONS[0];
+      const hairCol = HAIR_COLOR_OPTIONS.find(c => c.id === parsed.hairColor) || HAIR_COLOR_OPTIONS[1];
+      const bg = BG_OPTIONS.find(b => b.id === parsed.bg) || BG_OPTIONS[0];
+
+      let backHairSvg = '';
+      let frontHairSvg = '';
+
+      if (parsed.hair === 'short') {
+        frontHairSvg = `
+          <path d="M20 58 C19 33 35 26 50 26 C65 26 81 33 80 58 C77 47 71 42 64 45 C58 38 48 37 41 45 C33 41 25 46 20 58 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+      } else if (parsed.hair === 'bangs') {
+        backHairSvg = `
+          <path d="M18 58 C17 29 33 25 50 25 C67 25 83 29 82 58 L84 85 Q77 88 73 82 L73 60 L27 60 L27 82 Q23 88 16 85 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+        frontHairSvg = `
+          <path d="M21 55 C21 31 35 26 50 26 C65 26 79 31 79 55 L75 48 L70 48 L67 43 L64 48 L36 48 L33 43 L30 48 L25 48 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+      } else if (parsed.hair === 'long') {
+        backHairSvg = `
+          <path d="M17 58 C16 28 34 25 50 25 C66 25 84 28 83 58 L87 99 L13 99 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+        frontHairSvg = `
+          <path d="M21 59 C21 31 36 26 50 26 C64 26 79 31 79 59 C75 48 64 41 50 37 C36 41 25 48 21 59 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+      } else if (parsed.hair === 'bob') {
+        backHairSvg = `
+          <path d="M18 56 C18 29 34 25 50 25 C66 25 82 29 82 56 C83 74 79 84 70 86 L30 86 C21 84 17 74 18 56 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+        frontHairSvg = `
+          <path d="M21 56 C21 31 35 26 50 26 C65 26 79 31 79 56 C74 45 65 39 58 37 C52 44 38 48 21 56 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+      } else if (parsed.hair === 'twin') {
+        backHairSvg = `
+          <ellipse cx="15" cy="70" rx="9" ry="14" transform="rotate(14 15 70)" fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" />
+          <ellipse cx="85" cy="70" rx="9" ry="14" transform="rotate(-14 85 70)" fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" />
+          <circle cx="20" cy="57" r="3.4" fill="#EF4444" stroke="#991B1B" stroke-width="1" />
+          <circle cx="80" cy="57" r="3.4" fill="#EF4444" stroke="#991B1B" stroke-width="1" />
+        `;
+        frontHairSvg = `
+          <path d="M21 55 C21 31 35 26 50 26 C65 26 79 31 79 55 C73 45 61 44 50 47 C39 44 27 45 21 55 Z"
+            fill="${hairCol.fill}" stroke="${hairCol.stroke}" stroke-width="1.6" stroke-linejoin="round" />
+        `;
+      }
+
+      let faceSvg = '';
+      if (parsed.face === 'smile') {
+        faceSvg = `
+          <ellipse cx="32" cy="65" rx="5.5" ry="3.2" fill="#FF8AA4" opacity="0.55" />
+          <ellipse cx="68" cy="65" rx="5.5" ry="3.2" fill="#FF8AA4" opacity="0.55" />
+          <circle cx="38" cy="57" r="3.6" fill="#2B2121" />
+          <circle cx="39.3" cy="55.7" r="1.2" fill="#FFFFFF" />
+          <circle cx="62" cy="57" r="3.6" fill="#2B2121" />
+          <circle cx="63.3" cy="55.7" r="1.2" fill="#FFFFFF" />
+          <path d="M43 66 Q50 73 57 66" fill="none" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+        `;
+      } else if (parsed.face === 'neutral') {
+        faceSvg = `
+          <ellipse cx="32" cy="65" rx="4.8" ry="2.6" fill="#FF9AA8" opacity="0.32" />
+          <ellipse cx="68" cy="65" rx="4.8" ry="2.6" fill="#FF9AA8" opacity="0.32" />
+          <circle cx="38" cy="57" r="3.3" fill="#2B2121" />
+          <circle cx="62" cy="57" r="3.3" fill="#2B2121" />
+          <line x1="44" y1="68" x2="56" y2="68" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+        `;
+      } else if (parsed.face === 'angry') {
+        faceSvg = `
+          <ellipse cx="32" cy="65" rx="5.5" ry="3.2" fill="#FB7185" opacity="0.65" />
+          <ellipse cx="68" cy="65" rx="5.5" ry="3.2" fill="#FB7185" opacity="0.65" />
+          <path d="M31 49 L43 54" stroke="#2B2121" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M69 49 L57 54" stroke="#2B2121" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="38" cy="58" r="3.3" fill="#2B2121" />
+          <circle cx="62" cy="58" r="3.3" fill="#2B2121" />
+          <path d="M43 71 Q50 65 57 71" fill="none" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M69 42 Q72 45 69 48 M75 42 Q72 45 75 48" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" />
+        `;
+      } else if (parsed.face === 'inlove') {
+        faceSvg = `
+          <ellipse cx="30" cy="66" rx="6" ry="3.6" fill="#FB7185" opacity="0.65" />
+          <ellipse cx="70" cy="66" rx="6" ry="3.6" fill="#FB7185" opacity="0.65" />
+          <path d="M38 62 C38 62 31 57.5 31 53.5 C31 51.2 33 49.6 35 49.6 C36.5 49.6 37.5 50.6 38 51.8 C38.5 50.6 39.5 49.6 41 49.6 C43 49.6 45 51.2 45 53.5 C45 57.5 38 62 38 62 Z" fill="#F43F5E" />
+          <path d="M62 62 C62 62 55 57.5 55 53.5 C55 51.2 57 49.6 59 49.6 C60.5 49.6 61.5 50.6 62 51.8 C62.5 50.6 63.5 49.6 65 49.6 C67 49.6 69 51.2 69 53.5 C69 57.5 62 62 62 62 Z" fill="#F43F5E" />
+          <path d="M44 66 Q50 74 56 66 Z" fill="#F43F5E" stroke="#2B2121" stroke-width="1.8" stroke-linejoin="round" />
+        `;
+      } else if (parsed.face === 'wink') {
+        faceSvg = `
+          <ellipse cx="32" cy="65" rx="5.5" ry="3.2" fill="#FF8AA4" opacity="0.55" />
+          <ellipse cx="68" cy="65" rx="5.5" ry="3.2" fill="#FF8AA4" opacity="0.55" />
+          <circle cx="38" cy="57" r="3.6" fill="#2B2121" />
+          <circle cx="39.3" cy="55.7" r="1.2" fill="#FFFFFF" />
+          <path d="M56 57 Q62 51.5 68 57" fill="none" stroke="#2B2121" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M43 66 Q50 73 57 66" fill="none" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+        `;
+      } else if (parsed.face === 'shy') {
+        faceSvg = `
+          <ellipse cx="31" cy="65" rx="6.5" ry="3.8" fill="#FB7185" opacity="0.7" />
+          <ellipse cx="69" cy="65" rx="6.5" ry="3.8" fill="#FB7185" opacity="0.7" />
+          <line x1="28" y1="67" x2="31" y2="63" stroke="#E11D48" stroke-width="1.3" opacity="0.6" />
+          <line x1="32" y1="67" x2="35" y2="63" stroke="#E11D48" stroke-width="1.3" opacity="0.6" />
+          <line x1="65" y1="67" x2="68" y2="63" stroke="#E11D48" stroke-width="1.3" opacity="0.6" />
+          <line x1="69" y1="67" x2="72" y2="63" stroke="#E11D48" stroke-width="1.3" opacity="0.6" />
+          <path d="M33 58 Q38 53 43 58" fill="none" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M57 58 Q62 53 67 58" fill="none" stroke="#2B2121" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M44 67 Q47 70 50 67 Q53 70 56 67" fill="none" stroke="#2B2121" stroke-width="2.3" stroke-linecap="round" />
+        `;
+      }
+
+      let glassesSvg = '';
+      if (parsed.glasses === 'round') {
+        glassesSvg = `
+          <line x1="21" y1="56" x2="29" y2="57" stroke="#2B2121" stroke-width="2" />
+          <line x1="71" y1="57" x2="79" y2="56" stroke="#2B2121" stroke-width="2" />
+          <path d="M47 57 Q50 55 53 57" fill="none" stroke="#2B2121" stroke-width="2" />
+          <circle cx="38" cy="57" r="9" fill="#FFFFFF" fill-opacity="0.2" stroke="#2B2121" stroke-width="2.1" />
+          <circle cx="62" cy="57" r="9" fill="#FFFFFF" fill-opacity="0.2" stroke="#2B2121" stroke-width="2.1" />
+          <path d="M33 53 L36 51" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+          <path d="M57 53 L60 51" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+        `;
+      } else if (parsed.glasses === 'square') {
+        glassesSvg = `
+          <line x1="21" y1="55" x2="28.5" y2="55" stroke="#1E293B" stroke-width="2.2" />
+          <line x1="71.5" y1="55" x2="79" y2="55" stroke="#1E293B" stroke-width="2.2" />
+          <line x1="47" y1="55" x2="53" y2="55" stroke="#1E293B" stroke-width="2.2" />
+          <rect x="28.5" y="50" width="18.5" height="14" rx="3.2" fill="#FFFFFF" fill-opacity="0.2" stroke="#1E293B" stroke-width="2.2" />
+          <rect x="53" y="50" width="18.5" height="14" rx="3.2" fill="#FFFFFF" fill-opacity="0.2" stroke="#1E293B" stroke-width="2.2" />
+          <line x1="31.5" y1="53" x2="34.5" y2="53" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+          <line x1="56" y1="53" x2="59" y2="53" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+        `;
+      } else if (parsed.glasses === 'sunglasses') {
+        glassesSvg = `
+          <line x1="21" y1="53" x2="27" y2="53" stroke="#09090B" stroke-width="2.5" />
+          <line x1="73" y1="53" x2="79" y2="53" stroke="#09090B" stroke-width="2.5" />
+          <line x1="47.5" y1="53.5" x2="52.5" y2="53.5" stroke="#09090B" stroke-width="2.6" />
+          <path d="M27 51 H47.5 L46 61 Q44.8 65 37.5 65 Q30.2 65 28.5 61 Z" fill="#18181B" stroke="#09090B" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M52.5 51 H73 L71.5 61 Q69.8 65 62.5 65 Q55.2 65 54 61 Z" fill="#18181B" stroke="#09090B" stroke-width="1.8" stroke-linejoin="round" />
+          <line x1="31" y1="60" x2="36" y2="54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+          <line x1="56" y1="60" x2="61" y2="54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+        `;
+      } else if (parsed.glasses === 'heart') {
+        glassesSvg = `
+          <line x1="21" y1="55" x2="29" y2="55" stroke="#E11D48" stroke-width="2" />
+          <line x1="71" y1="55" x2="79" y2="55" stroke="#E11D48" stroke-width="2" />
+          <line x1="47" y1="55" x2="53" y2="55" stroke="#E11D48" stroke-width="2" />
+          <path d="M38 64.5 C38 64.5 28.5 59.5 28.5 54 C28.5 51 31 49 33.8 49 C35.8 49 37.2 50.2 38 51.8 C38.8 50.2 40.2 49 42.2 49 C45 49 47.5 51 47.5 54 C47.5 59.5 38 64.5 38 64.5 Z" fill="#FDA4AF" fill-opacity="0.38" stroke="#E11D48" stroke-width="2" />
+          <path d="M62 64.5 C62 64.5 52.5 59.5 52.5 54 C52.5 51 55 49 57.8 49 C59.8 49 61.2 50.2 62 51.8 C62.8 50.2 64.2 49 66.2 49 C69 49 71.5 51 71.5 54 C71.5 59.5 62 64.5 62 64.5 Z" fill="#FDA4AF" fill-opacity="0.38" stroke="#E11D48" stroke-width="2" />
+        `;
+      } else if (parsed.glasses === 'star') {
+        glassesSvg = `
+          <line x1="21" y1="56" x2="29" y2="56" stroke="#D97706" stroke-width="2" />
+          <line x1="71" y1="56" x2="79" y2="56" stroke="#D97706" stroke-width="2" />
+          <line x1="46.5" y1="56" x2="53.5" y2="56" stroke="#D97706" stroke-width="2" />
+          <polygon points="38,47 41,53 47.5,54 42.8,58.5 44,65 38,61.8 32,65 33.2,58.5 28.5,54 35,53" fill="#FEF08A" fill-opacity="0.42" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" />
+          <polygon points="62,47 65,53 71.5,54 66.8,58.5 68,65 62,61.8 56,65 57.2,58.5 52.5,54 59,53" fill="#FEF08A" fill-opacity="0.42" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" />
+        `;
+      }
+
+      let backHatSvg = '';
+      let frontHatSvg = '';
+
+      if (parsed.hat === 'santa') {
+        frontHatSvg = `
+          <path d="M23 38 Q46 5 77 23 Q68 31 75 37 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="20" y="32" width="58" height="10" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+          <circle cx="79" cy="25" r="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+        `;
+      } else if (parsed.hat === 'reindeer') {
+        backHatSvg = `
+          <path d="M35 34 L25 13 M28 21 L19 19 M31 26 L36 18" stroke="#78350F" stroke-width="4.2" stroke-linecap="round" fill="none" />
+          <path d="M65 34 L75 13 M72 21 L81 19 M69 26 L64 18" stroke="#78350F" stroke-width="4.2" stroke-linecap="round" fill="none" />
+        `;
+        frontHatSvg = `
+          <ellipse cx="44" cy="30" rx="5" ry="2.6" transform="rotate(-20 44 30)" fill="#16A34A" />
+          <ellipse cx="56" cy="30" rx="5" ry="2.6" transform="rotate(20 56 30)" fill="#16A34A" />
+          <circle cx="50" cy="31" r="3" fill="#EF4444" />
+        `;
+      } else if (parsed.hat === 'beanie') {
+        frontHatSvg = `
+          <circle cx="50" cy="13" r="6.5" fill="#FDE047" />
+          <path d="M24 37 C24 17 76 17 76 37 Z" fill="#15803D" stroke="#14532D" stroke-width="1.5" />
+          <path d="M28 30 Q50 25 72 30" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="4 3" />
+          <rect x="21" y="33" width="58" height="9" rx="4.5" fill="#DC2626" stroke="#991B1B" stroke-width="1.2" />
+        `;
+      } else if (parsed.hat === 'bow') {
+        frontHatSvg = `
+          <path d="M50 30 L33 20 Q29 28 36 34 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.4" />
+          <path d="M50 30 L67 20 Q71 28 64 34 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.4" />
+          <circle cx="50" cy="30" r="4.8" fill="#F87171" stroke="#991B1B" stroke-width="1.4" />
+        `;
+      } else if (parsed.hat === 'star') {
+        frontHatSvg = `
+          <polygon points="67,17 70,24 78,25 72,30 74,38 67,34 60,38 62,30 56,25 64,24" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" stroke-linejoin="round" />
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full block">
+          <rect width="100" height="100" fill="${bg.hex}" />
+          <circle cx="25" cy="22" r="18" fill="#FFFFFF" opacity="0.1" />
+          <circle cx="18" cy="78" r="2.2" fill="#FEF08A" opacity="0.7" />
+          <circle cx="84" cy="74" r="2.6" fill="#FEF08A" opacity="0.7" />
+          <circle cx="82" cy="24" r="2" fill="#FFFFFF" opacity="0.6" />
+
+          ${backHatSvg}
+          ${backHairSvg}
+
+          <circle cx="21" cy="60" r="5.5" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.8" />
+          <circle cx="79" cy="60" r="5.5" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.8" />
+          <circle cx="50" cy="60" r="29" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2" />
+
+          ${faceSvg}
+          ${frontHairSvg}
+          ${glassesSvg}
+          ${frontHatSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // สลับแท็บและแสดงปุ่มตัวเลือกในหน้าออกแบบตัวละคร
+    // =========================================================================
+    function switchCustomTab(tabId) {
+      activeCustomTab = tabId;
+      const tabs = ['face', 'hair', 'acc', 'bg'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const isActive = t === tabId;
+        panel.classList.toggle('hidden', !isActive);
+        btn.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition ${
+          isActive
+            ? 'bg-amber-400 text-emerald-950 shadow'
+            : 'text-emerald-100/80 hover:bg-white/10'
+        }`;
+      });
+    }
+
+    function renderCustomizerUI() {
+      document.getElementById('avatar-live-preview').innerHTML = renderAvatarHTML(encodeCharacter(customChar));
+
+      document.getElementById('label-skin').textContent = SKIN_OPTIONS.find(s => s.id === customChar.skin)?.label || '';
+      document.getElementById('label-face').textContent = FACE_OPTIONS.find(f => f.id === customChar.face)?.label || '';
+      document.getElementById('label-hair').textContent = HAIR_OPTIONS.find(h => h.id === customChar.hair)?.label || '';
+      document.getElementById('label-hair-color').textContent = HAIR_COLOR_OPTIONS.find(c => c.id === customChar.hairColor)?.label || '';
+      document.getElementById('label-glasses').textContent = GLASSES_OPTIONS.find(g => g.id === customChar.glasses)?.label || '';
+      document.getElementById('label-hat').textContent = HAT_OPTIONS.find(h => h.id === customChar.hat)?.label || '';
+      document.getElementById('label-bg').textContent = BG_OPTIONS.find(b => b.id === customChar.bg)?.label || '';
+
+      document.getElementById('options-skin').innerHTML = SKIN_OPTIONS.map(s => {
+        const active = customChar.skin === s.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('skin', '${s.id}')"
+            class="flex flex-col items-center gap-1 p-1.5 sm:p-2 rounded-xl border transition ${
+              active ? 'bg-amber-400/20 border-amber-400 scale-[1.03]' : 'bg-black/25 border-white/10 hover:border-emerald-300/40'
+            }"
+          >
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 shadow-inner" style="background:${s.fill}; border-color:${active ? '#FBBF24' : s.stroke};"></span>
+            <span class="text-[10px] text-emerald-100 leading-tight">${s.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-face').innerHTML = FACE_OPTIONS.map(f => {
+        const active = customChar.face === f.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('face', '${f.id}')"
+            class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl border text-xs transition ${
+              active
+                ? 'bg-amber-400/20 border-amber-400 text-amber-200 font-medium'
+                : 'bg-black/25 border-white/10 text-emerald-100 hover:border-emerald-300/40'
+            }"
+          >
+            <span>${f.icon}</span>
+            <span>${f.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-hair').innerHTML = HAIR_OPTIONS.map(h => {
+        const active = customChar.hair === h.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('hair', '${h.id}')"
+            class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl border text-xs transition ${
+              active
+                ? 'bg-amber-400/20 border-amber-400 text-amber-200 font-medium'
+                : 'bg-black/25 border-white/10 text-emerald-100 hover:border-emerald-300/40'
+            }"
+          >
+            <span>${h.icon}</span>
+            <span>${h.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-hair-color').innerHTML = HAIR_COLOR_OPTIONS.map(c => {
+        const active = customChar.hairColor === c.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('hairColor', '${c.id}')"
+            title="${c.label}"
+            class="flex flex-col items-center gap-1 p-1.5 rounded-xl border transition ${
+              active ? 'bg-amber-400/20 border-amber-400' : 'bg-black/20 border-white/10 hover:border-emerald-300/40'
+            }"
+          >
+            <span class="w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 shadow" style="background:${c.fill}; border-color:${active ? '#FBBF24' : '#ffffff40'};"></span>
+            <span class="text-[10px] text-emerald-100">${c.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-glasses').innerHTML = GLASSES_OPTIONS.map(g => {
+        const active = customChar.glasses === g.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('glasses', '${g.id}')"
+            class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl border text-xs transition ${
+              active
+                ? 'bg-amber-400/20 border-amber-400 text-amber-200 font-medium'
+                : 'bg-black/25 border-white/10 text-emerald-100 hover:border-emerald-300/40'
+            }"
+          >
+            <span>${g.icon}</span>
+            <span>${g.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-hat').innerHTML = HAT_OPTIONS.map(h => {
+        const active = customChar.hat === h.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('hat', '${h.id}')"
+            class="flex items-center justify-center gap-1.5 py-2 px-1.5 rounded-xl border text-xs transition ${
+              active
+                ? 'bg-amber-400/20 border-amber-400 text-amber-200 font-medium'
+                : 'bg-black/25 border-white/10 text-emerald-100 hover:border-emerald-300/40'
+            }"
+          >
+            <span>${h.icon}</span>
+            <span>${h.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('options-bg').innerHTML = BG_OPTIONS.map(b => {
+        const active = customChar.bg === b.id;
+        return `
+          <button
+            type="button"
+            onclick="setCustomPart('bg', '${b.id}')"
+            class="flex flex-col items-center gap-1.5 p-2 rounded-xl border transition ${
+              active ? 'bg-amber-400/20 border-amber-400' : 'bg-black/25 border-white/10 hover:border-emerald-300/40'
+            }"
+          >
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 shadow" style="background:${b.hex}; border-color:${active ? '#FDE047' : '#ffffff40'};"></span>
+            <span class="text-[10px] text-emerald-100 text-center leading-tight">${b.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCustomPart(part, value) {
+      customChar[part] = value;
+      renderCustomizerUI();
+    }
+
+    function randomizeCharacter() {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)].id;
+      customChar = {
+        skin: pick(SKIN_OPTIONS),
+        face: pick(FACE_OPTIONS),
+        hat: pick(HAT_OPTIONS),
+        bg: pick(BG_OPTIONS),
+        hair: pick(HAIR_OPTIONS),
+        hairColor: pick(HAIR_COLOR_OPTIONS),
+        glasses: pick(GLASSES_OPTIONS)
+      };
+      renderCustomizerUI();
+    }
+
+    // =========================================================================
+    // เริ่มต้นการทำงานหน้าเว็บ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      createSnowfall();
+      loadYouTubeApi();
+      switchCustomTab('face');
+      renderCustomizerUI();
+
+      const savedTheme = localStorage.getItem(TREE_THEME_STORAGE_KEY) || 'classic';
+      applyTreeTheme(savedTheme);
+
+      loadMemories(true);
+
+      const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (savedProfile) {
+        try {
+          userProfile = JSON.parse(savedProfile);
+          showTreePage(false);
+          return;
+        } catch (e) {}
+      }
+      showOnboardingPage();
+    });
+
+    function createSnowfall() {
+      const container = document.getElementById('snow-container');
+      const count = window.innerWidth < 640 ? 28 : 44;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        const size = Math.random() * 4.5 + 2;
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+        flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+        flake.style.animationDelay = (Math.random() * -10) + 's';
+        container.appendChild(flake);
+      }
+    }
+
+    function showOnboardingPage() {
+      document.getElementById('page-onboarding').classList.remove('hidden');
+      document.getElementById('page-tree').classList.add('hidden');
+      if (userProfile) {
+        const decoded = decodeCharacter(userProfile.character);
+        if (decoded.isCustom) {
+          customChar = {
+            skin: decoded.skin,
+            face: decoded.face,
+            hat: decoded.hat,
+            bg: decoded.bg,
+            hair: decoded.hair,
+            hairColor: decoded.hairColor,
+            glasses: decoded.glasses
+          };
+        }
+        document.getElementById('input-username').value = userProfile.name;
+      }
+      switchCustomTab(activeCustomTab);
+      renderCustomizerUI();
+    }
+
+    function enterTreePage() {
+      const name = document.getElementById('input-username').value.trim();
+      if (!name) {
+        alert('กรุณากรอกชื่อของคุณก่อนเข้าสู่ต้นคริสต์มาส');
+        document.getElementById('input-username').focus();
+        return;
+      }
+      userProfile = {
+        name,
+        character: encodeCharacter(customChar)
+      };
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfile));
+      showTreePage(!hasLoadedMemories);
+    }
+
+    function changeProfile() {
+      showOnboardingPage();
+    }
+
+    function showTreePage(shouldFetch = true) {
+      document.getElementById('header-avatar').innerHTML = renderAvatarHTML(userProfile.character);
+      document.getElementById('header-username').textContent = userProfile.name;
+
+      document.getElementById('page-onboarding').classList.add('hidden');
+      document.getElementById('page-tree').classList.remove('hidden');
+
+      renderTreeThemeBar();
+
+      if (hasLoadedMemories) {
+        renderTreeOrnaments();
+      }
+      if (shouldFetch) {
+        loadMemories(false);
+      }
+    }
+
+    // =========================================================================
+    // โหลดและแสดงผลต้นคริสต์มาส
+    // =========================================================================
+    async function loadMemories(isSilent = false) {
+      const loader = document.getElementById('tree-loading');
+      if (!isSilent) loader.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=list`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          allMemories = json.data || [];
+          hasLoadedMemories = true;
+        } else {
+          throw new Error(json.message || 'โหลดข้อมูลไม่สำเร็จ');
+        }
+        renderTreeOrnaments();
+        if (document.getElementById('search-input').value.trim()) {
+          handleSearch();
+        }
+      } catch (err) {
+        if (!isSilent) {
+          alert('ไม่สามารถโหลดข้อมูลต้นคริสต์มาสได้: ' + err.message);
+        }
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+
+    function renderTreeOrnaments() {
+      const layer = document.getElementById('ornaments-layer');
+      const emptyHint = document.getElementById('empty-tree-hint');
+      const perPage = ORNAMENT_SLOTS.length;
+      const totalPages = Math.max(1, Math.ceil(allMemories.length / perPage));
+
+      if (currentTreePage >= totalPages) currentTreePage = totalPages - 1;
+      if (currentTreePage < 0) currentTreePage = 0;
+
+      emptyHint.classList.toggle('hidden', allMemories.length > 0 || !hasLoadedMemories);
+
+      const start = currentTreePage * perPage;
+      const pageItems = allMemories.slice(start, start + perPage);
+
+      layer.innerHTML = pageItems.map((item, idx) => {
+        const slot = ORNAMENT_SLOTS[idx];
+        const delay = (idx % 5) * 0.4;
+        const isMine = userProfile && item.name === userProfile.name;
+        const isPublic = Boolean(item.isPublic);
+        const modeIcon = isPublic ? '💌' : '🔐';
+
+        return `
+          <button
+            type="button"
+            onclick="handleOrnamentClick('${escapeHtml(item.id)}')"
+            style="left: ${slot.x}%; top: ${slot.y}%;"
+            class="ornament-btn group flex flex-col items-center focus:outline-none"
+            title="${isPublic ? 'แตะเพื่ออ่านคำอวยพรสาธารณะของ' : 'แตะเพื่อใส่รหัส 6 หลักเปิดดูของ'} ${escapeHtml(item.name)}"
+          >
+            <div class="ornament-sway flex flex-col items-center" style="animation-delay: ${delay}s;">
+              <div class="w-1.5 h-2.5 bg-amber-300/90 rounded-t-full -mb-0.5"></div>
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 ${isMine ? 'border-yellow-300 ring-2 ring-yellow-300/60' : (isPublic ? 'border-sky-300/90' : 'border-amber-200/90')} shadow-[0_4px_12px_rgba(0,0,0,0.45)]">
+                ${renderAvatarHTML(item.character)}
+              </div>
+              <span class="mt-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-black/80 border ${isMine ? 'border-yellow-300/70 text-yellow-200' : (isPublic ? 'border-sky-300/45 text-sky-100' : 'border-amber-300/35 text-amber-100')} text-[10px] sm:text-[11px] max-w-[78px] sm:max-w-[92px] truncate shadow flex items-center gap-0.5">
+                <span>${modeIcon}</span>
+                <span class="truncate">${escapeHtml(item.name)}</span>
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('total-count-label').textContent = `ความทรงจำทั้งหมดบนต้นไม้: ${allMemories.length} ชิ้น`;
+      const paginationEl = document.getElementById('pagination-controls');
+      if (totalPages > 1) {
+        paginationEl.classList.remove('hidden');
+        document.getElementById('tree-page-label').textContent = `ต้นที่ ${currentTreePage + 1} / ${totalPages}`;
+        document.getElementById('btn-prev-tree').disabled = currentTreePage === 0;
+        document.getElementById('btn-next-tree').disabled = currentTreePage === totalPages - 1;
+      } else {
+        paginationEl.classList.add('hidden');
+      }
+    }
+
+    // แยกการเปิดดูระหว่างคำอวยพรสาธารณะ (เปิดทันที) กับความทรงจำล็อกรหัส (ถามรหัส 6 หลัก)
+    function handleOrnamentClick(id) {
+      const item = allMemories.find(m => m.id === id);
+      if (!item) return;
+
+      if (item.isPublic) {
+        openViewModal(item);
+      } else {
+        openUnlockModal(id);
+      }
+    }
+
+    function changeTreePage(delta) {
+      currentTreePage += delta;
+      renderTreeOrnaments();
+    }
+
+    function searchMyMemories() {
+      if (!userProfile) return;
+      document.getElementById('search-input').value = userProfile.name;
+      handleSearch();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-results-box').classList.add('hidden');
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const box = document.getElementById('search-results-box');
+      const listEl = document.getElementById('search-results-list');
+
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matched = allMemories.filter(m => m.name.toLowerCase().includes(q));
+      box.classList.remove('hidden');
+
+      if (matched.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-emerald-200/60 text-center py-2">ไม่พบชื่อ "${escapeHtml(q)}" บนต้นไม้</p>`;
+        return;
+      }
+
+      listEl.innerHTML = matched.map(item => `
+        <button
+          type="button"
+          onclick="handleOrnamentClick('${escapeHtml(item.id)}')"
+          class="w-full flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/30 hover:bg-amber-400/15 border border-white/10 transition text-left"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-full overflow-hidden border border-amber-300/60 shrink-0">
+              ${renderAvatarHTML(item.character)}
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm text-amber-100 font-medium truncate">${escapeHtml(item.name)}</p>
+              <p class="text-[10px] text-emerald-300/70">${escapeHtml(item.timestamp || '')}</p>
+            </div>
+          </div>
+          <span class="text-xs ${item.isPublic ? 'text-sky-300' : 'text-amber-300'} shrink-0">
+            ${item.isPublic ? 'อ่านเลย 💌' : 'ใส่รหัส 🔐'}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ระบบสร้างความทรงจำ (เลือกโหมดสาธารณะ หรือ ล็อก PIN 6 หลัก)
+    // =========================================================================
+    function openCreateModal() {
+      document.getElementById('input-message').value = '';
+      document.getElementById('input-photo').value = '';
+      document.getElementById('input-pin').value = '';
+      document.getElementById('input-pin-confirm').value = '';
+      document.getElementById('chk-show-pin').checked = false;
+      togglePinVisibility(false);
+      document.getElementById('chk-pin-saved').checked = false;
+      document.getElementById('btn-submit-memory').disabled = true;
+
+      compressedPhotoBase64 = '';
+      document.getElementById('photo-placeholder').classList.remove('hidden');
+      document.getElementById('photo-preview-wrap').classList.add('hidden');
+
+      selectPrivacyMode('public');
+      goToStep(1, true);
+      document.getElementById('modal-create').classList.remove('hidden');
+    }
+
+    function selectPrivacyMode(mode) {
+      selectedPrivacyMode = mode;
+      const isPublic = (mode === 'public');
+
+      const btnPublic = document.getElementById('privacy-opt-public');
+      const btnPrivate = document.getElementById('privacy-opt-private');
+      const stepBars = document.getElementById('create-step-bars');
+      const step1ActionBtn = document.getElementById('btn-step1-action');
+
+      btnPublic.className = `p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 ${
+        isPublic
+          ? 'bg-sky-500/20 border-sky-300 text-sky-100 shadow-md scale-[1.01]'
+          : 'bg-black/25 border-white/10 text-emerald-100/70 hover:border-white/25'
+      }`;
+
+      btnPrivate.className = `p-2.5 rounded-xl border text-left transition flex flex-col gap-0.5 ${
+        !isPublic
+          ? 'bg-amber-400/20 border-amber-400 text-amber-100 shadow-md scale-[1.01]'
+          : 'bg-black/25 border-white/10 text-emerald-100/70 hover:border-white/25'
+      }`;
+
+      stepBars.classList.toggle('hidden', isPublic);
+
+      if (isPublic) {
+        step1ActionBtn.textContent = 'แขวนคำอวยพรสาธารณะบนต้นไม้ 🎄';
+        step1ActionBtn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-105 text-emerald-950 font-semibold transition';
+      } else {
+        step1ActionBtn.textContent = 'ถัดไป: ตั้งรหัสผ่าน 6 หลัก →';
+        step1ActionBtn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 text-white font-semibold transition';
+      }
+    }
+
+    function handleStep1Action() {
+      const msg = document.getElementById('input-message').value.trim();
+      if (!msg) {
+        alert('กรุณาเขียนคำอธิษฐานหรือความทรงจำก่อนนะครับ');
+        document.getElementById('input-message').focus();
+        return;
+      }
+
+      if (selectedPrivacyMode === 'public') {
+        submitMemory();
+      } else {
+        goToStep(2, true);
+      }
+    }
+
+    function goToStep(step, skipValidation = false) {
+      if (!skipValidation) {
+        if (step === 2) {
+          const msg = document.getElementById('input-message').value.trim();
+          if (!msg) {
+            alert('กรุณาเขียนคำอธิษฐานหรือความทรงจำก่อนนะครับ');
+            document.getElementById('input-message').focus();
+            return;
+          }
+        }
+        if (step === 3) {
+          const pin = document.getElementById('input-pin').value.trim();
+          const pinConfirm = document.getElementById('input-pin-confirm').value.trim();
+          if (!/^\d{6}$/.test(pin)) {
+            alert('กรุณาตั้งรหัสผ่านเป็นตัวเลข 6 หลัก (เช่น 012345)');
+            document.getElementById('input-pin').focus();
+            return;
+          }
+          if (pin !== pinConfirm) {
+            alert('รหัสผ่านทั้ง 2 ช่องไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง');
+            document.getElementById('input-pin-confirm').focus();
+            return;
+          }
+          renderPinBoxes('confirm-pin-boxes', pin);
+          document.getElementById('chk-pin-saved').checked = false;
+          document.getElementById('btn-submit-memory').disabled = true;
+          document.getElementById('btn-copy-pin').textContent = '📋 คัดลอกรหัส 6 หลัก';
+        }
+      }
+
+      document.getElementById('create-step-1').classList.toggle('hidden', step !== 1);
+      document.getElementById('create-step-2').classList.toggle('hidden', step !== 2);
+      document.getElementById('create-step-3').classList.toggle('hidden', step !== 3);
+
+      document.getElementById('step-bar-1').className = `h-1.5 flex-1 rounded-full transition ${step >= 1 ? 'bg-amber-400' : 'bg-white/15'}`;
+      document.getElementById('step-bar-2').className = `h-1.5 flex-1 rounded-full transition ${step >= 2 ? 'bg-amber-400' : 'bg-white/15'}`;
+      document.getElementById('step-bar-3').className = `h-1.5 flex-1 rounded-full transition ${step >= 3 ? 'bg-amber-400' : 'bg-white/15'}`;
+
+      const titles = {
+        1: ['บันทึกความทรงจำ ✨', 'เขียนคำอธิษฐาน แนบรูปภาพ และเลือกว่าจะเปิดสาธารณะหรือล็อกรหัส'],
+        2: ['ตั้งรหัสผ่าน 6 หลัก 🔐', 'รหัสนี้จะใช้ปลดล็อกเปิดดูความทรงจำบนต้นไม้'],
+        3: ['ยืนยันรหัสก่อนบันทึก 📸', 'ตรวจสอบรหัส 6 หลักและแคปหน้าจอเก็บไว้กันลืม']
+      };
+      document.getElementById('create-modal-title').textContent = titles[step][0];
+      document.getElementById('create-modal-desc').textContent = titles[step][1];
+
+      if (step === 2) setTimeout(() => document.getElementById('input-pin').focus(), 80);
+    }
+
+    function renderPinBoxes(containerId, pinStr) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = pinStr.split('').map(digit => `
+        <span class="w-10 h-12 rounded-xl bg-black/45 border border-amber-300/60 flex items-center justify-center text-2xl font-bold text-amber-300 shadow-inner">
+          ${escapeHtml(digit)}
+        </span>
+      `).join('');
+    }
+
+    function copyCurrentPin() {
+      const pin = document.getElementById('input-pin').value.trim();
+      if (!pin) return;
+      navigator.clipboard?.writeText(pin).then(() => {
+        document.getElementById('btn-copy-pin').textContent = '✅ คัดลอกรหัสแล้ว';
+      }).catch(() => {});
+    }
+
+    function toggleSubmitButton() {
+      const checked = document.getElementById('chk-pin-saved').checked;
+      document.getElementById('btn-submit-memory').disabled = !checked;
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX_DIM = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > MAX_DIM) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else if (height > MAX_DIM) {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('photo-preview').src = compressedPhotoBase64;
+          document.getElementById('photo-placeholder').classList.add('hidden');
+          document.getElementById('photo-preview-wrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function togglePinVisibility(show) {
+      const type = show ? 'text' : 'password';
+      document.getElementById('input-pin').type = type;
+      document.getElementById('input-pin-confirm').type = type;
+    }
+
+    async function submitMemory() {
+      const message = document.getElementById('input-message').value.trim();
+      const isPublic = (selectedPrivacyMode === 'public');
+      const pin = isPublic ? '' : document.getElementById('input-pin').value.trim();
+
+      const activeBtn = isPublic
+        ? document.getElementById('btn-step1-action')
+        : document.getElementById('btn-submit-memory');
+
+      activeBtn.disabled = true;
+      activeBtn.textContent = 'กำลังแขวนบนต้นไม้... ⏳';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            name: userProfile.name,
+            character: userProfile.character,
+            message: message,
+            imageBase64: compressedPhotoBase64,
+            isPublic: isPublic,
+            pin: pin
+          })
+        });
+        const json = await res.json();
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'บันทึกไม่สำเร็จ');
+        }
+
+        const savedTime = (json.data && json.data.timestamp)
+          ? json.data.timestamp
+          : new Date().toLocaleString('th-TH', {
+              day: '2-digit', month: '2-digit', year: 'numeric',
+              hour: '2-digit', minute: '2-digit'
+            });
+
+        closeModal('modal-create');
+        await loadMemories(false);
+        currentTreePage = Math.max(0, Math.ceil(allMemories.length / ORNAMENT_SLOTS.length) - 1);
+        renderTreeOrnaments();
+        openReceiptModal(pin, savedTime, isPublic);
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการบันทึก: ' + err.message);
+        activeBtn.disabled = false;
+      } finally {
+        if (isPublic) {
+          activeBtn.disabled = false;
+          activeBtn.textContent = 'แขวนคำอวยพรสาธารณะบนต้นไม้ 🎄';
+        } else {
+          activeBtn.textContent = 'ยืนยันแขวนบนต้นไม้ 🎄';
+        }
+      }
+    }
+
+    function openReceiptModal(pin, timestamp = '', isPublic = false) {
+      lastSavedReceipt = { pin, timestamp, isPublic };
+      document.getElementById('receipt-avatar').innerHTML = renderAvatarHTML(userProfile.character);
+      document.getElementById('receipt-name').textContent = userProfile.name;
+
+      const pinSection = document.getElementById('receipt-pin-section');
+      const publicSection = document.getElementById('receipt-public-section');
+      const subtitleEl = document.getElementById('receipt-subtitle');
+      const dlBtn = document.getElementById('btn-download-receipt-png');
+
+      if (isPublic) {
+        pinSection.classList.add('hidden');
+        publicSection.classList.remove('hidden');
+        subtitleEl.textContent = 'คำอวยพรของคุณถูกแขวนบนต้นคริสต์มาสเรียบร้อยแล้ว';
+        dlBtn.classList.add('hidden');
+      } else {
+        pinSection.classList.remove('hidden');
+        publicSection.classList.add('hidden');
+        subtitleEl.textContent = 'บันทึกรูปการ์ดนี้ลงเครื่องไว้กันลืมได้เลย';
+        renderPinBoxes('receipt-pin-boxes', pin);
+        dlBtn.classList.remove('hidden');
+        dlBtn.disabled = false;
+        dlBtn.innerHTML = '<span>📥</span><span>บันทึกรูปการ์ดเก็บไว้ (PNG)</span>';
+      }
+
+      document.getElementById('modal-receipt').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // สร้างและดาวน์โหลดการ์ดสรุปตัวละครพร้อมรหัส 6 หลักเป็นไฟล์ภาพ PNG
+    // =========================================================================
+    function drawRoundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function loadAvatarImageForCanvas(charStr) {
+      return new Promise(resolve => {
+        const parsed = decodeCharacter(charStr);
+        if (!parsed.isCustom) {
+          const legacy = LEGACY_CHARACTERS[parsed.legacyId] || LEGACY_CHARACTERS.santa;
+          resolve({ type: 'emoji', icon: legacy.icon, bg: legacy.bg });
+          return;
+        }
+
+        let svgMarkup = renderAvatarHTML(charStr).trim();
+        svgMarkup = svgMarkup.replace(
+          '<svg ',
+          '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" '
+        );
+        const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        const img = new Image();
+        img.onload = () => resolve({ type: 'image', img });
+        img.onerror = () => resolve({ type: 'emoji', icon: '🎅', bg: '#B91C1C' });
+        img.src = dataUrl;
+      });
+    }
+
+    async function downloadReceiptCardPng() {
+      if (!userProfile || !lastSavedReceipt.pin) return;
+
+      const btn = document.getElementById('btn-download-receipt-png');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>กำลังสร้างรูปการ์ด...</span>';
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const W = 720;
+        const H = 960;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const bgGrad = ctx.createRadialGradient(W / 2, 160, 40, W / 2, H / 2, 760);
+        bgGrad.addColorStop(0, '#1b5748');
+        bgGrad.addColorStop(0.55, '#0b2621');
+        bgGrad.addColorStop(1, '#051210');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        const snowCoords = [
+          [75, 110, 4], [640, 125, 5], [115, 290, 3.5], [615, 315, 4],
+          [90, 490, 4.5], [635, 520, 3.5], [85, 780, 4], [625, 810, 5],
+          [190, 85, 3], [535, 95, 3.5], [150, 880, 3], [575, 890, 3.5]
+        ];
+        snowCoords.forEach(([sx, sy, sr]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.fill();
+        });
+
+        drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, 40, 40, W - 80, H - 80, 28);
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, W / 2 - 205, 68, 410, 46, 23);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.35)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '600 20px "Prompt", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✨ CHRISTMAS MEMORY TREE 🎄', W / 2, 92);
+
+        const avatarCenterY = 258;
+        const avatarRadius = 96;
+
+        drawRoundedRect(ctx, W / 2 - 16, avatarCenterY - avatarRadius - 16, 32, 22, 6);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+
+        const glowGrad = ctx.createRadialGradient(
+          W / 2, avatarCenterY, avatarRadius * 0.7,
+          W / 2, avatarCenterY, avatarRadius + 34
+        );
+        glowGrad.addColorStop(0, 'rgba(250, 204, 21, 0.32)');
+        glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.beginPath();
+        ctx.arc(W / 2, avatarCenterY, avatarRadius + 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        const avatarAsset = await loadAvatarImageForCanvas(userProfile.character);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, avatarCenterY, avatarRadius, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        if (avatarAsset.type === 'image') {
+          ctx.drawImage(
+            avatarAsset.img,
+            W / 2 - avatarRadius,
+            avatarCenterY - avatarRadius,
+            avatarRadius * 2,
+            avatarRadius * 2
+          );
+        } else {
+          ctx.fillStyle = avatarAsset.bg;
+          ctx.fillRect(W / 2 - avatarRadius, avatarCenterY - avatarRadius, avatarRadius * 2, avatarRadius * 2);
+          ctx.font = '96px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(avatarAsset.icon, W / 2, avatarCenterY + 6);
+        }
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(W / 2, avatarCenterY, avatarRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        const displayName = userProfile.name || 'ผู้ร่วมบันทึกความทรงจำ';
+        const nameFontSize = displayName.length > 16 ? 36 : 44;
+        ctx.fillStyle = '#fde047';
+        ctx.font = `700 ${nameFontSize}px "Mali", "Prompt", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(displayName, W / 2, 412);
+
+        ctx.fillStyle = 'rgba(209, 250, 229, 0.85)';
+        ctx.font = '400 22px "Prompt", sans-serif';
+        ctx.fillText('การ์ดบันทึกความทรงจำบนต้นคริสต์มาส', W / 2, 462);
+
+        const boxX = 72;
+        const boxY = 515;
+        const boxW = W - 144;
+        const boxH = 225;
+
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.42)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '500 21px "Prompt", sans-serif';
+        ctx.fillText('🔐 รหัสผ่าน 6 หลักสำหรับเปิดดูความทรงจำ', W / 2, boxY + 46);
+
+        const digits = String(lastSavedReceipt.pin).split('');
+        const digitW = 72;
+        const digitH = 88;
+        const gap = 12;
+        const totalDigitsW = digitW * 6 + gap * 5;
+        const startX = (W - totalDigitsW) / 2;
+        const digitY = boxY + 86;
+
+        digits.forEach((digit, idx) => {
+          const dx = startX + idx * (digitW + gap);
+          drawRoundedRect(ctx, dx, digitY, digitW, digitH, 16);
+          ctx.fillStyle = 'rgba(15, 42, 37, 0.95)';
+          ctx.fill();
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#fef08a';
+          ctx.font = '700 44px "Prompt", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(digit, dx + digitW / 2, digitY + digitH / 2 + 2);
+        });
+
+        if (lastSavedReceipt.timestamp) {
+          ctx.fillStyle = 'rgba(167, 243, 208, 0.78)';
+          ctx.font = '400 19px "Prompt", sans-serif';
+          ctx.fillText(`บันทึกเมื่อ ${lastSavedReceipt.timestamp}`, W / 2, 795);
+        }
+
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
+        ctx.font = '400 18px "Prompt", sans-serif';
+        ctx.fillText('แตะที่ตัวละครของคุณบนต้นคริสต์มาส แล้วกรอกรหัสนี้เพื่อเปิดดู', W / 2, 855);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const safeName = displayName.replace(/[^a-zA-Z0-9ก-๙_-]/g, '_') || 'memory';
+        const link = document.createElement('a');
+        link.href = pngDataUrl;
+        link.download = `Christmas_Card_${safeName}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        btn.innerHTML = '<span>✅</span><span>บันทึกรูปการ์ดเรียบร้อยแล้ว</span>';
+      } catch (err) {
+        alert('ไม่สามารถสร้างรูปการ์ดได้: ' + err.message);
+        btn.innerHTML = '<span>📥</span><span>บันทึกรูปการ์ดเก็บไว้ (PNG)</span>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // ระบบใส่รหัส 6 หลักเพื่อเปิดดูความทรงจำ
+    // =========================================================================
+    function openUnlockModal(id) {
+      const item = allMemories.find(m => m.id === id);
+      if (!item) return;
+      selectedUnlockItem = item;
+
+      document.getElementById('unlock-avatar').innerHTML = renderAvatarHTML(item.character);
+      document.getElementById('unlock-owner-name').textContent = `ความทรงจำของ ${item.name}`;
+      document.getElementById('input-unlock-pin').value = '';
+      document.getElementById('unlock-error').classList.add('hidden');
+      document.getElementById('modal-unlock').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-unlock-pin').focus(), 100);
+    }
+
+    async function unlockMemory() {
+      if (!selectedUnlockItem) return;
+      const pin = document.getElementById('input-unlock-pin').value.trim();
+      const errEl = document.getElementById('unlock-error');
+
+      if (!/^\d{6}$/.test(pin)) {
+        errEl.textContent = 'กรุณากรอกตัวเลขให้ครบ 6 หลัก';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('btn-unlock-submit');
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบรหัส...';
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'unlock',
+            id: selectedUnlockItem.id,
+            pin: pin
+          })
+        });
+        const json = await res.json();
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'รหัสผ่านไม่ถูกต้อง');
+        }
+
+        closeModal('modal-unlock');
+        openViewModal(json.data);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ปลดล็อกความทรงจำ 🔓';
+      }
+    }
+
+    function openViewModal(data) {
+      document.getElementById('view-avatar').innerHTML = renderAvatarHTML(data.character);
+      document.getElementById('view-name').textContent = data.name;
+      document.getElementById('view-timestamp').textContent = `บันทึกเมื่อ ${data.timestamp || '-'}`;
+      document.getElementById('view-message').textContent = data.message || '';
+
+      const badgeEl = document.getElementById('view-privacy-badge');
+      if (data.isPublic) {
+        badgeEl.textContent = '🌐 สาธารณะ';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-500/20 border border-sky-400/40 text-sky-200';
+      } else {
+        badgeEl.textContent = '🔐 ส่วนตัว';
+        badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-400/20 border border-amber-400/40 text-amber-200';
+      }
+
+      const photoWrap = document.getElementById('view-photo-wrap');
+      const photoEl = document.getElementById('view-photo');
+      photoEl.dataset.retried = '';
+      if (data.image_url) {
+        photoEl.src = data.image_url;
+        photoWrap.classList.remove('hidden');
+      } else {
+        photoEl.src = '';
+        photoWrap.classList.add('hidden');
+      }
+
+      document.getElementById('modal-view').classList.remove('hidden');
+    }
+
+    function handleViewPhotoError(imgEl) {
+      if (imgEl.dataset.retried || !imgEl.src) return;
+      const match = imgEl.src.match(/\/d\/([^/?]+)/);
+      if (match && match[1]) {
+        imgEl.dataset.retried = '1';
+        imgEl.src = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+      }
+    }
+
+    // =========================================================================
+    // ระบบแอดมิน (Admin Panel)
+    // =========================================================================
+    let adminPassword = '';
+    let adminMemoriesList = [];
+
+    function openAdminModal() {
+      document.getElementById('modal-admin').classList.remove('hidden');
+      const savedAdminPass = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (savedAdminPass) {
+        adminPassword = savedAdminPass;
+        showAdminDashboard();
+        fetchAdminData();
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-login-error').classList.add('hidden');
+        document.getElementById('input-admin-password').value = '';
+        setTimeout(() => document.getElementById('input-admin-password').focus(), 100);
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+    }
+
+    async function loginAdmin() {
+      const pass = document.getElementById('input-admin-password').value.trim();
+      const errEl = document.getElementById('admin-login-error');
+      const btn = document.getElementById('btn-admin-login');
+
+      if (!pass) {
+        errEl.textContent = 'กรุณากรอกรหัสผ่านแอดมิน';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบ...';
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'admin_list',
+            adminPassword: pass
+          })
+        });
+        const json = await res.json();
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'รหัสผ่านแอดมินไม่ถูกต้อง');
+        }
+
+        adminPassword = pass;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, pass);
+        adminMemoriesList = json.data || [];
+        showAdminDashboard();
+        renderAdminList();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'เข้าสู่ระบบจัดการ';
+      }
+    }
+
+    function logoutAdmin() {
+      adminPassword = '';
+      adminMemoriesList = [];
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('admin-login-view').classList.remove('hidden');
+      document.getElementById('input-admin-password').value = '';
+    }
+
+    async function fetchAdminData() {
+      const container = document.getElementById('admin-list-container');
+      container.innerHTML = `<div class="text-center py-10 text-sm text-amber-200">❄️ กำลังโหลดข้อมูลทั้งหมด...</div>`;
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'admin_list',
+            adminPassword: adminPassword
+          })
+        });
+        const json = await res.json();
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'โหลดข้อมูลไม่สำเร็จ');
+        }
+        adminMemoriesList = json.data || [];
+        renderAdminList();
+      } catch (err) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-rose-400">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById('admin-list-container');
+      const query = (document.getElementById('admin-search-input').value || '').trim().toLowerCase();
+
+      document.getElementById('admin-stat-total').textContent = adminMemoriesList.length;
+      document.getElementById('admin-stat-photos').textContent = adminMemoriesList.filter(i => i.image_url).length;
+
+      const filtered = query
+        ? adminMemoriesList.filter(item =>
+            (item.name || '').toLowerCase().includes(query) ||
+            (item.message || '').toLowerCase().includes(query) ||
+            (item.pin || '').toLowerCase().includes(query)
+          )
+        : adminMemoriesList;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-xs sm:text-sm text-emerald-200/60">ไม่พบรายการความทรงจำ</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isPublicItem = item.pin === 'PUBLIC';
+        const statusBadge = isPublicItem
+          ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs">🌐 สาธารณะ</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono text-xs">PIN: ${escapeHtml(item.pin)}</span>`;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-black/35 border border-white/10 hover:border-amber-300/30 transition flex flex-col sm:flex-row gap-3 justify-between">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-full overflow-hidden border border-amber-300/70 shrink-0 mt-0.5">
+                ${renderAvatarHTML(item.character)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-amber-200 text-sm">${escapeHtml(item.name)}</span>
+                  ${statusBadge}
+                  <span class="text-[11px] text-emerald-300/65">${escapeHtml(item.timestamp)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-emerald-50/90 mt-1.5 whitespace-pre-wrap break-words">${escapeHtml(item.message)}</p>
+                ${item.image_url ? `
+                  <div class="mt-2">
+                    <a href="${escapeHtml(item.image_url)}" target="_blank" rel="noopener" class="inline-block">
+                      <img src="${escapeHtml(item.image_url)}" onerror="handleViewPhotoError(this)" alt="photo" class="h-24 w-auto rounded-xl border border-white/15 object-cover" />
+                    </a>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col justify-end items-end gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="deleteAdminMemory('${escapeHtml(item.id)}', '${escapeHtml(item.name)}')"
+                class="px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs transition"
+              >
+                🗑️ ลบรายการ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteAdminMemory(id, name) {
+      if (!confirm(`ยืนยันลบความทรงจำของ "${name}" ออกจากต้นคริสต์มาสและ Google Sheets ใช่ไหม?`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'admin_delete',
+            adminPassword: adminPassword,
+            id: id
+          })
+        });
+        const json = await res.json();
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'ลบข้อมูลไม่สำเร็จ');
+        }
+
+        adminMemoriesList = adminMemoriesList.filter(item => item.id !== id);
+        renderAdminList();
+        loadMemories(true);
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการลบ: ' + err.message);
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
